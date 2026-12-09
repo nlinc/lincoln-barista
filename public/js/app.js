@@ -3,8 +3,8 @@
  * Modularized and Optimized for Mobile. v1.3.5 - UI Logic Refinement.
  */
 
-import { observeAuthState, signInWithGoogle, signOutUser } from "./auth-repository.js?v=1.18.9";
-import { chartOptions, renderAnalyticsFilters, renderAnalyticsMetrics, renderBasketComparison, renderPatternList } from "./analytics-view.js?v=1.18.9";
+import { observeAuthState, signInWithGoogle, signOutUser } from "./auth-repository.js?v=1.18.10";
+import { chartOptions, renderAnalyticsFilters, renderAnalyticsMetrics, renderBasketComparison, renderPatternList } from "./analytics-view.js?v=1.18.10";
 import {
     archiveBean,
     createBean,
@@ -16,7 +16,7 @@ import {
     saveBeanBrewSetup,
     updateBean,
     uploadBeanPhoto
-} from "./bean-repository.js?v=1.18.9";
+} from "./bean-repository.js?v=1.18.10";
 import {
     renderBeanAge,
     renderBeanIdentity,
@@ -25,24 +25,24 @@ import {
     renderDialInSummary as renderDialInSummaryView,
     renderMachineBadge,
     renderShotHistory
-} from "./bean-detail-view.js?v=1.18.9";
-import { createMaintenanceRecord, deleteMaintenanceRecord, fetchMaintenanceForUser } from "./maintenance-repository.js?v=1.18.9";
-import { renderBeanCollection, resolveBeanImpression, selectHomeBean, selectVisibleBeans } from "./collection-view.js?v=1.18.9";
-import { cleanCatalogText, renderBeanCatalog, renderBeanMatchHint, reusableBeanDetails } from "./bean-catalog-view.js?v=1.18.9";
-import { csvText, shotExportRow } from "./csv-export.js?v=1.18.9";
-import { saveBeanPhotoChange } from "./bean-photo-save.js?v=1.18.9";
-import { normalizeBeanRecord, normalizeBeanTags, recordTime } from "./bean-record.js?v=1.18.9";
-import { el, on, renderEmpty, renderEmptyAction } from "./dom.js?v=1.18.9";
-import { renderCareHome, renderMaintenanceView } from "./maintenance-view.js?v=1.18.9";
-import { fetchUserProfile, saveUserProfile } from "./profile-repository.js?v=1.18.9";
-import { navigate } from "./router.js?v=1.18.9";
-import { createShot, createShotId, deleteShot as deleteShotRecord, fetchShotsForUser, updateShot } from "./shot-repository.js?v=1.18.9";
-import { renderBiancaPlan, renderBiancaReference, renderElizabethPlan, renderElizabethReference, renderTuningStart } from "./tuning-view.js?v=1.18.9";
-import { tuningBeans, latestTuningShot, tuningRoast } from "./tuning-session.js?v=1.18.9";
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.9";
-import { filterShotTrends, recommendStartingGrind, summarizeBasketResults, summarizeGrindFrequency, summarizeShotPatterns, validateShot } from "./shot-analytics.js?v=1.18.9";
-import { convertTemperature, diagnoseElizabethShot } from "./elizabeth-tuning.js?v=1.18.9";
-import { diagnoseBiancaShot } from "./bianca-tuning.js?v=1.18.9";
+} from "./bean-detail-view.js?v=1.18.10";
+import { createMaintenanceRecord, deleteMaintenanceRecord, fetchMaintenanceForUser } from "./maintenance-repository.js?v=1.18.10";
+import { renderBeanCollection, resolveBeanImpression, selectHomeBean, selectVisibleBeans } from "./collection-view.js?v=1.18.10";
+import { cleanCatalogText, renderBeanCatalog, renderBeanMatchHint, reusableBeanDetails } from "./bean-catalog-view.js?v=1.18.10";
+import { csvText, shotExportRow } from "./csv-export.js?v=1.18.10";
+import { saveBeanPhotoChange } from "./bean-photo-save.js?v=1.18.10";
+import { normalizeBeanRecord, normalizeBeanTags, recordTime } from "./bean-record.js?v=1.18.10";
+import { el, on, renderEmpty, renderEmptyAction } from "./dom.js?v=1.18.10";
+import { renderCareHome, renderMaintenanceView } from "./maintenance-view.js?v=1.18.10";
+import { fetchUserProfile, saveUserProfile } from "./profile-repository.js?v=1.18.10";
+import { navigate } from "./router.js?v=1.18.10";
+import { createShot, createShotId, deleteShot as deleteShotRecord, fetchShotsForUser, updateShot } from "./shot-repository.js?v=1.18.10";
+import { renderBiancaPlan, renderBiancaReference, renderElizabethPlan, renderElizabethReference, renderTuningStart } from "./tuning-view.js?v=1.18.10";
+import { tuningBeans, latestTuningShot, tuningRoast } from "./tuning-session.js?v=1.18.10";
+import { getBrewAdvice } from "./brew-advice.js?v=1.18.10";
+import { filterShotTrends, recommendStartingGrind, summarizeBasketResults, summarizeGrindFrequency, summarizeShotPatterns, validateShot } from "./shot-analytics.js?v=1.18.10";
+import { convertTemperature, diagnoseElizabethShot } from "./elizabeth-tuning.js?v=1.18.10";
+import { diagnoseBiancaShot } from "./bianca-tuning.js?v=1.18.10";
 import {
     createDefaultUserProfile,
     localDateKey,
@@ -52,16 +52,16 @@ import {
     normalizeUserProfile,
     presetDueDate,
     recordMachineId
-} from "./machine-config.js?v=1.18.9";
+} from "./machine-config.js?v=1.18.10";
 
-import { calculateStartingPoint, normalizeStartingSetup } from "./starting-point.js?v=1.18.9";
-import { readStartingSetup, renderStartingBasketOptions, renderStartingBeans, renderStartingResult, renderStartingSetup } from "./starting-point-view.js?v=1.18.9";
+import { calculateStartingPoint, normalizeStartingSetup } from "./starting-point.js?v=1.18.10";
+import { readStartingSetup, renderStartingBasketOptions, renderStartingBeans, renderStartingResult, renderStartingSetup } from "./starting-point-view.js?v=1.18.10";
 
-import { applyProgrammedShotTime, clearProgrammedShotTime, lastLoggedShot, newShotProfile, programmedShotSeconds, readShotMeasurements, renderLastLoggedShot, renderShotFieldErrors, renderShotSaveError } from "./shot-form-view.js?v=1.18.9";
+import { applyProgrammedShotTime, clearProgrammedShotTime, lastLoggedShot, newShotProfile, programmedShotSeconds, readShotMeasurements, renderLastLoggedShot, renderShotFieldErrors, renderShotSaveError } from "./shot-form-view.js?v=1.18.10";
 
-import { bagBrewSetup, basketFor, setupRecipe } from "./brew-setup.js?v=1.18.9";
-import { recipeWithBestGrind } from "./best-shot.js?v=1.18.9";
-import { readBagSetup, renderBagSetup, renderGrindSuggestion, renderHomeBrewSetup, renderShotBaskets } from "./brew-setup-view.js?v=1.18.9";
+import { bagBrewSetup, basketFor, setupRecipe } from "./brew-setup.js?v=1.18.10";
+import { recipeWithBestGrind } from "./best-shot.js?v=1.18.10";
+import { readBagSetup, renderBagSetup, renderGrindSuggestion, renderHomeBrewSetup, renderShotBaskets } from "./brew-setup-view.js?v=1.18.10";
 
 // App State
 let currentUser = null;
@@ -869,6 +869,7 @@ const app = {
         newShotDraft = null;
         shotFormGeneration++;
         document.getElementById('btn-save-shot').disabled = false;
+        document.getElementById('btn-delete-shot').disabled = false;
         shotValidationShown = false;
         renderShotFieldErrors();
         renderShotSaveError();
@@ -1067,7 +1068,33 @@ const app = {
         app.router('log-shot');
         app.updateGrindSuggestion('shot');
     },
-    deleteShot: async () => { if(confirm("Delete log?")) { const sId = document.getElementById('input-log-shot-id').value; const bId = document.getElementById('input-log-bean-id').value; await deleteShotRecord(sId); app.removeCachedLog(sId); await app.loadBeanDetail(bId); } },
+    deleteShot: async () => {
+        const deleteButton = document.getElementById('btn-delete-shot');
+        const saveButton = document.getElementById('btn-save-shot');
+        const shotId = document.getElementById('input-log-shot-id').value;
+        const beanId = document.getElementById('input-log-bean-id').value;
+        const user = currentUser;
+        if (!user || !shotId || deleteButton.disabled || saveButton.disabled || !confirm("Delete log?")) return;
+
+        const generation = shotFormGeneration;
+        const formIsCurrent = () => generation === shotFormGeneration && document.body.dataset.view === 'log-shot';
+        renderShotSaveError();
+        deleteButton.disabled = true;
+        saveButton.disabled = true;
+        try {
+            await deleteShotRecord(shotId);
+            if (currentUser !== user) return;
+            app.removeCachedLog(shotId);
+            if (formIsCurrent()) await app.loadBeanDetail(beanId);
+        } catch {
+            if (formIsCurrent()) renderShotSaveError("Couldn't confirm the shot deletion. Please try again.");
+        } finally {
+            if (generation === shotFormGeneration) {
+                deleteButton.disabled = false;
+                saveButton.disabled = false;
+            }
+        }
+    },
     fetchProfile: async () => {
         try {
             const savedProfile = await fetchUserProfile(currentUser.uid);
