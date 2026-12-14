@@ -1,6 +1,6 @@
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.10";
-import { basketFor } from "./brew-setup.js?v=1.18.10";
-import { recordMachineId } from "./machine-config.js?v=1.18.10";
+import { getBrewAdvice } from "./brew-advice.js?v=1.18.11";
+import { basketFor } from "./brew-setup.js?v=1.18.11";
+import { recordMachineId } from "./machine-config.js?v=1.18.11";
 
 const DAY_MS = 86400000;
 
@@ -150,8 +150,11 @@ export const recommendStartingGrind = ({ logs, beans, bean, machineId, basketId,
     const scope = sameBean.length >= 3 ? 'bean' : 'roast';
     const matches = (scope === 'bean' ? sameBean : candidates).slice(-20);
     if (scope === 'roast' && (matches.length < 5 || new Set(matches.map(shot => shot.beanId)).size < 2)) return null;
+    // Round only the suggestion to the shot form's 0.1 step. A midpoint like
+    // (8.1 + 8.2) / 2 can land just below the half-step in floating point.
+    const tenths = median(matches.map(shot => shot.grind)) * 10;
     return {
-        grind: Math.round(median(matches.map(shot => shot.grind)) * 100) / 100,
+        grind: Math.round(tenths + Math.abs(tenths) * Number.EPSILON) / 10,
         count: matches.length, scope, roast,
         min: Math.min(...matches.map(shot => shot.grind)),
         max: Math.max(...matches.map(shot => shot.grind))
