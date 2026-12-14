@@ -1,5 +1,5 @@
-import { getElizabethBaseline } from "./elizabeth-tuning.js?v=1.18.10";
-import { getBiancaBaseline } from "./bianca-tuning.js?v=1.18.10";
+import { getElizabethBaseline } from "./elizabeth-tuning.js?v=1.18.11";
+import { getBiancaBaseline } from "./bianca-tuning.js?v=1.18.11";
 
 export const STARTING_BASKETS = [
     { id: "stock-elizabeth", name: "Elizabeth stock 14–18g", min: 14, max: 18, machineId: "elizabeth" },

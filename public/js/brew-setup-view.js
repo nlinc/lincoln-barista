@@ -1,8 +1,8 @@
-import { el } from "./dom.js?v=1.18.10";
-import { basketFor, normalizeBrewSetup, profilesFor, setupRecipe } from "./brew-setup.js?v=1.18.10";
-import { recipeWithBestGrind } from "./best-shot.js?v=1.18.10";
-import { STARTING_BASKETS } from "./starting-point.js?v=1.18.10";
-import { convertTemperature } from "./elizabeth-tuning.js?v=1.18.10";
+import { el } from "./dom.js?v=1.18.11";
+import { basketFor, normalizeBrewSetup, profilesFor, setupRecipe } from "./brew-setup.js?v=1.18.11";
+import { recipeWithBestGrind } from "./best-shot.js?v=1.18.11";
+import { STARTING_BASKETS } from "./starting-point.js?v=1.18.11";
+import { convertTemperature } from "./elizabeth-tuning.js?v=1.18.11";
 
 export const renderShotBaskets = (machineId, ownedIds, selectedId = '') => {
     const picker = document.getElementById('input-shot-basket');
