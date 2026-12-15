@@ -1,8 +1,8 @@
-import { normalizeRoastDate, recordTime } from "./bean-record.js?v=1.18.11";
-import { bagBrewSetup } from "./brew-setup.js?v=1.18.11";
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.11";
-import { recordMachineId } from "./machine-config.js?v=1.18.11";
-import { validateShot } from "./shot-analytics.js?v=1.18.11";
+import { normalizeRoastDate, recordTime } from "./bean-record.js?v=1.18.12";
+import { bagBrewSetup, profilesFor } from "./brew-setup.js?v=1.18.12";
+import { getBrewAdvice } from "./brew-advice.js?v=1.18.12";
+import { recordMachineId } from "./machine-config.js?v=1.18.12";
+import { validateShot } from "./shot-analytics.js?v=1.18.12";
 
 export const chooseBestShot = (logs, roastLevel, targetRatio = 2) => {
     const complete = logs.filter(log => validateShot(log).valid)
@@ -31,6 +31,7 @@ export const recipeWithBestGrind = (bean, logs, machineId, recipe) => {
     if (!best) return recipe;
     if (recipe?.status !== 'Saved') return { ...best, bestShotId: best.status === 'Best' ? best.shot.id : null };
     if (best.status !== 'Best' && recipe.shot.grind !== '') return recipe;
+    const profileUsed = profilesFor(machineId).includes(best.shot.profileUsed) ? best.shot.profileUsed : recipe.shot.profileUsed;
     return { ...recipe, bestShotId: best.status === 'Best' ? best.shot.id : null,
-        shot: { ...recipe.shot, grind: String(best.shot.grind) } };
+        shot: { ...recipe.shot, profileUsed, grind: String(best.shot.grind) } };
 };

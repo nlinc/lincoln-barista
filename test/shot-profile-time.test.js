@@ -70,8 +70,8 @@ test('a new Elizabeth shot defaults to its programmed P1 duration', t => {
     assert.equal(document.getElementById('input-shot-time').value, '30');
 });
 
-test('repeat shots keep the latest button despite a manual or older saved recipe', t => {
-    for (const selected of ['manual', 'p1', undefined]) {
+test('a recipe keeps its program even when a newer incomplete shot has another button', t => {
+    for (const selected of ['manual', 'p1', 'p2']) {
         const { app, document, context } = controller(t, { selected });
         context.currentActiveBean.currentRoastDate = '2026-10-01';
         context.logsCache.push(
@@ -81,14 +81,14 @@ test('repeat shots keep the latest button despite a manual or older saved recipe
             { beanId: 'bag', machineId: 'bianca', roastDate: '2026-10-01', profileUsed: 'manual', date: '2026-10-06' },
             { beanId: 'bag', machineId: 'elizabeth', roastDate: '2026-09-01', profileUsed: 'manual', date: '2026-10-07' });
         app.openLogShot();
-        assert.equal(document.getElementById('input-shot-profile').value, 'p2');
-        assert.equal(document.getElementById('input-shot-time').value, '43');
+        assert.equal(document.getElementById('input-shot-profile').value, selected);
+        assert.equal(document.getElementById('input-shot-time').value, { manual: '', p1: '35', p2: '43' }[selected]);
         assert.equal(document.getElementById('input-shot-yield').value, '');
     }
 });
 
-test('an explicitly logged manual shot remains manual on the next shot', t => {
-    const { app, document, context } = controller(t);
+test('an explicitly manual recipe stays manual on the next shot', t => {
+    const { app, document, context } = controller(t, { selected: 'manual' });
     context.logsCache.push({ beanId: 'bag', machineId: 'elizabeth', profileUsed: 'manual', time: '31', date: '2026-10-03' });
     app.openLogShot();
     assert.equal(document.getElementById('input-shot-profile').value, 'manual');
@@ -212,4 +212,62 @@ test('editing keeps missing observations blank and recorded positive values inta
         assert.equal(String(document.getElementById('input-shot-pressure').value), expected);
         assert.equal(String(document.getElementById('input-shot-first-drop').value), expected);
     }
+});
+
+test('a sour P2 does not replace the balanced recipe program and remains a separate choice', async t => {
+    const { app, document, context } = controller(t);
+    const node = id => document.getElementById(id);
+    const { recipeWithBestGrind } = await import('../public/js/best-shot.js');
+    const { bagBrewSetup, setupRecipe } = await import('../public/js/brew-setup.js');
+    Object.assign(context, { recipeWithBestGrind, bagBrewSetup, setupRecipe });
+    const setup = { dose: 16, ratio: 2, basketId: 'pullman-15', profileUsed: 'p1', temperatureUnit: 'F', grind: '7' };
+    const good = { id: 'good', beanId: 'bag', date: '2026-10-01', grind: 6.2, dose: 16, yield: 32, time: 30,
+        basketId: 'pullman-15', profileUsed: 'p1', taste: 'balanced' };
+    const previous = { ...good, id: 'bad', date: '2026-10-02', grind: 0, dose: 18, yield: 39, time: 47,
+        basketId: 'pullman-17', profileUsed: 'p2', taste: 'sour' };
+    const bean = { id: 'bag', brewSetups: { elizabeth: setup } };
+    context.logsCache.push(previous, good);
+    context.currentActiveBean = bean;
+    const values = () => ['grind', 'dose', 'profile', 'time', 'yield'].map(key => String(node('input-shot-' + key).value));
+    app.openLogShot();
+    assert.deepEqual(values(), ['6.2', '16', 'p1', '35', '']);
+    const action = node('btn-last-shot-settings');
+    assert.equal(action.hidden, false);
+    action.onclick();
+    assert.deepEqual(values(), ['0', '18', 'p2', '43', '']);
+    assert.equal(node('input-shot-taste').value, '');
+    assert.equal(node('input-shot-first-drop').value, '');
+    assert.equal(node('input-shot-yield').placeholder, '32');
+    node('input-shot-yield').value = '31';
+    action.onclick();
+    assert.deepEqual(values(), ['6.2', '16', 'p1', '35', '31']);
+    context.currentActiveBean = { id: 'other' };
+    app.openLogShot();
+    assert.equal(action.hidden, true);
+    assert.equal(action.onclick, null);
+    assert.equal(node('input-shot-grind').value, '');
+    context.currentActiveBean = bean;
+    app.openLogShot();
+    assert.deepEqual(values(), ['6.2', '16', 'p1', '35', '']);
+    assert.equal(setup.grind, '7');
+    assert.equal(previous.time, 47);
+});
+
+test('unrecorded programs remain reference-only and other machines cannot supply a program', t => {
+    const { app, document, context } = controller(t, { machine: 'bianca', selected: 'bianca-standard' });
+    const previous = { beanId: 'bag', machineId: 'bianca', date: '2026-10-01', grind: '0', dose: 17, yield: 34, time: 30 };
+    context.logsCache.push(previous);
+    for (const profileUsed of [undefined, '', 'p2']) {
+        previous.profileUsed = profileUsed;
+        app.openLogShot();
+        assert.equal(document.getElementById('btn-last-shot-settings').hidden, true);
+        assert.equal(document.getElementById('last-logged-shot').hidden, false);
+        assert.equal(document.getElementById('input-shot-profile').value, 'bianca-standard');
+    }
+    previous.profileUsed = 'manual';
+    app.openLogShot();
+    document.getElementById('btn-last-shot-settings').onclick();
+    assert.equal(document.getElementById('input-shot-profile').value, 'manual');
+    assert.equal(document.getElementById('input-shot-time').value, '');
+    assert.equal(document.getElementById('input-shot-yield').value, '');
 });

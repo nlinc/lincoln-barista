@@ -38,3 +38,62 @@ describe("machine care checklist", () => {
         assert.ok(!summary.visible.some(task => task.preset.type === 'Steam wand clean'));
     });
 });
+
+it('lists every overdue preset by date, excluding due today, untracked and superseded reminders', () => {
+    const records = [
+        { type: 'Detergent backflush', completedDate: '2026-09-01', nextDueDate: '2026-09-08' },
+        { type: 'Detergent backflush', completedDate: '2026-09-21', nextDueDate: '2026-09-28' },
+        { type: 'Water filter', completedDate: '2026-05-01', nextDueDate: '2026-09-01' },
+        { type: 'Portafilter and basket soak', completedDate: '2026-09-15' },
+        { type: 'Steam wand deep clean', completedDate: '2026-09-10' },
+        { type: 'Professional annual service', completedDate: '2025-01-01' }
+    ];
+    const summary = homeCareSummary('bianca', records, '2026-09-28');
+    assert.deepEqual(summary.overdue.map(task => task.preset.title),
+        ['Professional service', 'Water filter', 'Wand deep clean', 'Metal parts soak']);
+    assert.deepEqual(summary.visible, summary.overdue);
+    assert.equal(summary.due.length, 7);
+    assert.deepEqual(homeCareSummary('elizabeth', [], '2026-09-28').overdue, []);
+});
+
+it('starts compact on short screens, keeps user toggles and clears stale overdue text', async t => {
+    const { renderCareHome } = await import('../public/js/maintenance-view.js');
+    const { localDateKey, maintenancePresetsFor } = await import('../public/js/machine-config.js');
+    const nodes = new Map();
+    const node = () => ({ dataset: {}, classList: { toggle() {} }, append() {}, replaceChildren() {}, setAttribute() {}, addEventListener() {} });
+    const get = id => {
+        if (!nodes.has(id)) nodes.set(id, node());
+        return nodes.get(id);
+    };
+    const original = { window: globalThis.window, document: globalThis.document };
+    t.after(() => Object.assign(globalThis, original));
+    let height = 667;
+    globalThis.window = { matchMedia: query => ({ matches: height <= Number(query.match(/\d+/)[0]) }) };
+    globalThis.document = { getElementById: get, createElement: node };
+    const details = get('care-home-details');
+    const reminder = get('care-home-overdue');
+    const records = [{ type: 'Backflush', completedDate: '2020-01-01' }];
+    const render = changes => renderCareHome({ machineId: 'elizabeth', records, loaded: true, ...changes });
+    render({});
+    assert.equal(details.open, false);
+    assert.match(reminder.textContent, /1 overdue.*Backflush/);
+    assert.match(get('care-home-summary').textContent, /4 to do/);
+    details.open = true;
+    render({ pending: new Set(['Backflush']) });
+    assert.equal(details.open, true);
+    render({ records: maintenancePresetsFor('elizabeth').map(({ type }) => ({ type, completedDate: localDateKey() })) });
+    assert.equal(reminder.textContent, '');
+    assert.match(get('care-home-summary').textContent, /5 done today/);
+    render({ compact: true });
+    assert.equal(details.open, false);
+    height = 844;
+    render({});
+    assert.equal(details.open, true);
+    details.open = false;
+    render({ error: true });
+    assert.equal(reminder.textContent, '');
+    render({});
+    assert.equal(details.open, false);
+    render({ loaded: false });
+    assert.equal(reminder.textContent, '');
+});

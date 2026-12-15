@@ -1,5 +1,5 @@
-import { localDateKey, maintenancePresetsFor, parseDateKey, presetDueDate } from "./machine-config.js?v=1.18.11";
-import { recordTime } from "./bean-record.js?v=1.18.11";
+import { localDateKey, maintenancePresetsFor, parseDateKey, presetDueDate } from "./machine-config.js?v=1.18.12";
+import { recordTime } from "./bean-record.js?v=1.18.12";
 
 const createdTime = (record) => {
     return recordTime(record.createdAt);
@@ -52,7 +52,9 @@ export const homeCareSummary = (machineId, records, today = localDateKey()) => {
         if (a.nextDueDate && b.nextDueDate) return a.nextDueDate.localeCompare(b.nextDueDate);
         return a.nextDueDate ? -1 : b.nextDueDate ? 1 : 0;
     });
+    const overdue = due.filter(task => task.nextDueDate && task.nextDueDate < today);
     const untracked = tasks.filter(task => task.state === 'untracked');
     const upcoming = tasks.filter(task => task.state === 'upcoming').sort((a, b) => a.nextDueDate.localeCompare(b.nextDueDate));
-    return { due, untracked, visible: [...due, ...untracked].slice(0, 3), next: upcoming[0] || null, done: tasks.filter(task => task.state === 'done').length };
+    return { due, overdue, untracked, visible: [...due, ...untracked].slice(0, Math.max(3, overdue.length)),
+        next: upcoming[0] || null, done: tasks.filter(task => task.state === 'done').length };
 };
