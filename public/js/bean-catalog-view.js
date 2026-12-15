@@ -1,6 +1,6 @@
-import { el } from "./dom.js?v=1.18.11";
+import { el } from "./dom.js?v=1.18.12";
 
-import { cleanBeanText, normalizeBeanTags, recordTime } from "./bean-record.js?v=1.18.11";
+import { cleanBeanText, normalizeBeanTags, recordTime } from "./bean-record.js?v=1.18.12";
 
 export const cleanCatalogText = cleanBeanText;
 const catalogKey = (value) => cleanCatalogText(value).toLocaleLowerCase();

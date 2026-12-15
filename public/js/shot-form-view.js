@@ -1,7 +1,7 @@
-import { normalizeRoastDate, recordTime } from "./bean-record.js?v=1.18.11";
-import { recordMachineId } from "./machine-config.js?v=1.18.11";
-import { profilesFor } from "./brew-setup.js?v=1.18.11";
-import { validateShot } from "./shot-analytics.js?v=1.18.11";
+import { normalizeRoastDate, recordTime } from "./bean-record.js?v=1.18.12";
+import { recordMachineId } from "./machine-config.js?v=1.18.12";
+import { profilesFor } from "./brew-setup.js?v=1.18.12";
+import { validateShot } from "./shot-analytics.js?v=1.18.12";
 
 const shotMatchesBatch = (shot, bean, machineId) => shot.beanId === bean.id && recordMachineId(shot) === machineId &&
     normalizeRoastDate(shot.roastDate) === normalizeRoastDate(bean.currentRoastDate);
@@ -10,20 +10,33 @@ export const lastLoggedShot = (bean, logs, machineId) => bean ? logs.filter(shot
     shotMatchesBatch(shot, bean, machineId) && recordTime(shot.date) && validateShot(shot).valid)
     .sort((a, b) => recordTime(b.date) - recordTime(a.date))[0] : null;
 
-export const renderLastLoggedShot = (shot) => {
+export const renderLastLoggedShot = (shot, machineId, onSelect) => {
     const reference = document.getElementById('last-logged-shot');
+    const button = document.getElementById('btn-last-shot-settings');
+    const profile = profilesFor(machineId).includes(shot?.profileUsed) ? shot.profileUsed : null;
+    const label = profile?.startsWith('bianca-') ? profile.slice(7).replaceAll('-', ' ') :
+        profile === 'manual' ? 'Manual' : profile?.toUpperCase();
     reference.hidden = !shot;
     document.getElementById('last-logged-shot-values').textContent = shot
         ? `Grind ${Number(shot.grind)} · ${Number(shot.dose)} g in · ${Number(shot.yield)} g out · ${Number(shot.time)} s`
         : '';
+    document.getElementById('last-logged-shot-label').textContent = ['Last complete shot', label, shot?.taste].filter(Boolean).join(' · ');
+    button.hidden = !profile || !onSelect;
+    button.onclick = null;
+    if (button.hidden) return;
+    let usingLast = false;
+    button.textContent = 'Use last shot settings';
+    button.onclick = () => {
+        if (document.getElementById('btn-save-shot').disabled || document.getElementById('input-log-shot-id').value) return;
+        usingLast = !usingLast;
+        onSelect(usingLast);
+        button.textContent = usingLast ? 'Use recipe settings' : 'Use last shot settings';
+    };
 };
 
-export const newShotProfile = (bean, logs, machineId, recipe) => {
-    const profiles = profilesFor(machineId);
-    const latest = bean && logs.filter(log => shotMatchesBatch(log, bean, machineId) && profiles.includes(log.profileUsed))
-        .sort((a, b) => recordTime(b.date) - recordTime(a.date))[0];
-    return latest?.profileUsed || (profiles.includes(recipe?.profileUsed) ? recipe.profileUsed :
-        machineId === 'elizabeth' ? 'p1' : 'manual');
+export const newShotProfile = (machineId, recipe) => {
+    if (profilesFor(machineId).includes(recipe?.profileUsed)) return recipe.profileUsed;
+    return !recipe && machineId === 'elizabeth' ? 'p1' : 'manual';
 };
 
 const measurementFields = ['grind', 'time', 'dose', 'yield'];

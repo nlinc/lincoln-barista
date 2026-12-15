@@ -1,6 +1,6 @@
-import { el, renderEmpty } from "./dom.js?v=1.18.11";
-import { localDateKey, maintenanceDueState, maintenancePresetsFor, parseDateKey } from "./machine-config.js?v=1.18.11";
-import { careChecklist, homeCareSummary, latestCareRecords } from "./care-status.js?v=1.18.11";
+import { el, renderEmpty } from "./dom.js?v=1.18.12";
+import { localDateKey, maintenanceDueState, maintenancePresetsFor, parseDateKey } from "./machine-config.js?v=1.18.12";
+import { careChecklist, homeCareSummary, latestCareRecords } from "./care-status.js?v=1.18.12";
 
 export const renderCareHome = ({ machineId, records, loaded, error, compact = false, pending = new Set(), onQuickAction, onOpen }) => {
     const card = document.getElementById("care-home-card");
@@ -11,10 +11,12 @@ export const renderCareHome = ({ machineId, records, loaded, error, compact = fa
     const details = document.getElementById('care-home-details');
     const mode = compact ? 'compact' : 'full';
     if (details.dataset.mode !== mode) {
-        details.open = !compact;
+        details.open = !compact && !window.matchMedia('(max-height: 780px)').matches;
         details.dataset.mode = mode;
     }
     document.getElementById("care-home-machine").textContent = machineId === 'bianca' ? 'Bianca' : 'Elizabeth';
+    const reminder = document.getElementById('care-home-overdue');
+    reminder.textContent = '';
     next.textContent = '';
     card.classList.toggle("hidden", !machineId);
     const open = document.getElementById("care-home-open");
@@ -32,7 +34,8 @@ export const renderCareHome = ({ machineId, records, loaded, error, compact = fa
         list.replaceChildren();
         return;
     }
-    const { due, untracked, done, visible, next: upcoming } = homeCareSummary(machineId, records);
+    const { due, overdue, untracked, done, visible, next: upcoming } = homeCareSummary(machineId, records);
+    if (overdue.length) reminder.textContent = ` · ${overdue.length} overdue — ${overdue.map(task => task.preset.title).join(', ')}`;
     summary.textContent = [
         due.length ? `${due.length} to do` : "Daily and scheduled care caught up",
         untracked.length ? `${untracked.length} to start tracking` : "",

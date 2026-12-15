@@ -24,11 +24,11 @@ A personal espresso tracking Progressive Web App (PWA) designed to help dial in 
 
 ## Everyday use
 
-1. Open **Beans** and use **+** to add a bag. Open the bag and choose **Set up this bag** to save its basket, settled dose and target ratio. Grind, temperature, machine profile and tamper setting are optional. Use the coffee button to log a shot; actual yield and time start blank.
+1. Open **Beans** and use **+** to add a bag. Open the bag and choose **Set up this bag** to save its basket, settled dose and target ratio. Grind, temperature, machine profile and tamper setting are optional. Use the coffee button to log a shot. Actual yield starts blank. P1 and P2 fill the current programmed time.
 2. Open **Settings → My Baskets**, check your stock or Pullman baskets (15–17g, 17–19g, 19–22g), and choose **Save Settings**. The editor saves separately for Elizabeth and Bianca and preserves grinder preferences and calibrations. You do not need a bean measurement to add a basket.
 3. For extra help, open **More tools** on a bean or **Tools & data** in Settings. **First-shot recipe** uses your saved baskets; **Dial in next shot** offers machine-specific guidance; **Shot trends** shows analytics. Settings also contains CSV export and sign-out.
 
-Home leads with machine care and three recent beans. With zero or one current bag, and while browsing Finished, care defaults to a compact summary with expandable one-tap cleaning tasks. **Show all beans** expands the filtered and sorted collection; **Show fewer beans** restores the compact list. Bean detail leads with the current recipe and shot history. Repeat-coffee entry, shot summaries, basket calibration, and machine profiles are expandable.
+Home leads with machine care and three recent beans. Care starts compact on short screens, with zero or one current bag, and while browsing Finished. Expand Cleaning tasks for one-tap actions. **Show all beans** expands the filtered and sorted collection; **Show fewer beans** restores the compact list. Bean detail leads with the current recipe and shot history. Repeat-coffee entry, shot summaries, basket calibration, and machine profiles are expandable.
 
 ## 🛠️ Tech Stack
 
@@ -146,3 +146,11 @@ The bean’s grind now follows its best matching measured shot automatically. Re
 History stays scoped to the bag, roast batch and machine, plus the saved basket and dose within 1g when a setup exists. Home, bean detail and new-shot entry use the same selection. Saving a shot transactionally updates only that machine’s saved grind, preserving dose, ratio and the other machine’s setup. Actual yield/time remain blank on new shots. Historical edits retain their original dates, and retrying a failed grind save does not duplicate the shot. This uses existing setup fields and requires no rule or data migration.
 
 Verification: `npm run check` and all 130 Node tests passed. A local browser fixture using the actual bean repository with simulated Firestore transactions checked best-shot selection, persistence across reload, a later poor shot, newest-shot ties, separate machine targets, historical dates, and save-failure retry without duplicate shots. Visual review covered login, collection, bean form/detail, shot log, analytics and Settings at phone widths, with additional 320px and desktop detail/shot checks. Verification did not modify production records.
+
+## v1.18.12 repeat a recipe and reach Log shot on short screens
+
+Log shot opens with the grind, dose and machine program shown on the bag. The best matching shot supplies its program along with its grind when recorded. Your saved dose and ratio targets stay fixed. The saved program remains available as a fallback.
+
+If the last complete shot used different settings, choose **Use last shot settings** to bring over its basket, dose, grind and program, or **Use recipe settings** to switch back. Both choices leave measured yield for you to enter. Elizabeth P1 and P2 use the current programmed seconds. Manual and Bianca require your time. A shot without a recognized program remains visible as a reference.
+
+On screens up to 780 pixels tall, Cleaning tasks starts closed to leave room for Log shot. The count and names of overdue scheduled tasks stay visible. Open the checklist to mark them done. The checklist keeps your choice while the collection updates in the same mode.

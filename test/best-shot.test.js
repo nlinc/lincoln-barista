@@ -70,3 +70,13 @@ describe('automatic best shot grind', () => {
         assert.equal(recipe.shot.basketId, '');
     });
 });
+
+it('the displayed best grind carries its own valid program without rewriting the saved setup', () => {
+    for (const profileUsed of ['p1', 'p2', 'manual', undefined, '', 'bianca-paddle']) {
+        const best = shot('best', { profileUsed, taste: 'balanced', grind: 0 });
+        const recipe = recipeWithBestGrind(bean, [best], 'elizabeth', setupRecipe(setup));
+        assert.equal(recipe.shot.profileUsed, ['p1', 'p2'].includes(profileUsed) ? profileUsed : 'manual');
+        assert.equal(recipe.shot.grind, '0');
+        assert.equal(setup.profileUsed, 'manual');
+    }
+});

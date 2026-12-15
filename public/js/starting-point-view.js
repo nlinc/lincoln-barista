@@ -1,5 +1,5 @@
-import { el } from "./dom.js?v=1.18.11";
-import { STARTING_BASKETS, normalizeStartingSetup } from "./starting-point.js?v=1.18.11";
+import { el } from "./dom.js?v=1.18.12";
+import { STARTING_BASKETS, normalizeStartingSetup } from "./starting-point.js?v=1.18.12";
 
 export const renderStartingBeans = (beans, selectedId) => {
     const picker = document.getElementById("starting-bean");

@@ -3,8 +3,8 @@
  * Modularized and Optimized for Mobile. v1.3.5 - UI Logic Refinement.
  */
 
-import { observeAuthState, signInWithGoogle, signOutUser } from "./auth-repository.js?v=1.18.11";
-import { chartOptions, renderAnalyticsFilters, renderAnalyticsMetrics, renderBasketComparison, renderPatternList } from "./analytics-view.js?v=1.18.11";
+import { observeAuthState, signInWithGoogle, signOutUser } from "./auth-repository.js?v=1.18.12";
+import { chartOptions, renderAnalyticsFilters, renderAnalyticsMetrics, renderBasketComparison, renderPatternList } from "./analytics-view.js?v=1.18.12";
 import {
     archiveBean,
     createBean,
@@ -16,7 +16,7 @@ import {
     saveBeanBrewSetup,
     updateBean,
     uploadBeanPhoto
-} from "./bean-repository.js?v=1.18.11";
+} from "./bean-repository.js?v=1.18.12";
 import {
     renderBeanAge,
     renderBeanIdentity,
@@ -25,24 +25,24 @@ import {
     renderDialInSummary as renderDialInSummaryView,
     renderMachineBadge,
     renderShotHistory
-} from "./bean-detail-view.js?v=1.18.11";
-import { createMaintenanceRecord, deleteMaintenanceRecord, fetchMaintenanceForUser } from "./maintenance-repository.js?v=1.18.11";
-import { renderBeanCollection, resolveBeanImpression, selectHomeBean, selectVisibleBeans } from "./collection-view.js?v=1.18.11";
-import { cleanCatalogText, renderBeanCatalog, renderBeanMatchHint, reusableBeanDetails } from "./bean-catalog-view.js?v=1.18.11";
-import { csvText, shotExportRow } from "./csv-export.js?v=1.18.11";
-import { saveBeanPhotoChange } from "./bean-photo-save.js?v=1.18.11";
-import { normalizeBeanRecord, normalizeBeanTags, recordTime } from "./bean-record.js?v=1.18.11";
-import { el, on, renderEmpty, renderEmptyAction } from "./dom.js?v=1.18.11";
-import { renderCareHome, renderMaintenanceView } from "./maintenance-view.js?v=1.18.11";
-import { fetchUserProfile, saveUserProfile } from "./profile-repository.js?v=1.18.11";
-import { navigate } from "./router.js?v=1.18.11";
-import { createShot, createShotId, deleteShot as deleteShotRecord, fetchShotsForUser, updateShot } from "./shot-repository.js?v=1.18.11";
-import { renderBiancaPlan, renderBiancaReference, renderElizabethPlan, renderElizabethReference, renderTuningStart } from "./tuning-view.js?v=1.18.11";
-import { tuningBeans, latestTuningShot, tuningRoast } from "./tuning-session.js?v=1.18.11";
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.11";
-import { filterShotTrends, recommendStartingGrind, summarizeBasketResults, summarizeGrindFrequency, summarizeShotPatterns, validateShot } from "./shot-analytics.js?v=1.18.11";
-import { convertTemperature, diagnoseElizabethShot } from "./elizabeth-tuning.js?v=1.18.11";
-import { diagnoseBiancaShot } from "./bianca-tuning.js?v=1.18.11";
+} from "./bean-detail-view.js?v=1.18.12";
+import { createMaintenanceRecord, deleteMaintenanceRecord, fetchMaintenanceForUser } from "./maintenance-repository.js?v=1.18.12";
+import { renderBeanCollection, resolveBeanImpression, selectHomeBean, selectVisibleBeans } from "./collection-view.js?v=1.18.12";
+import { cleanCatalogText, renderBeanCatalog, renderBeanMatchHint, reusableBeanDetails } from "./bean-catalog-view.js?v=1.18.12";
+import { csvText, shotExportRow } from "./csv-export.js?v=1.18.12";
+import { saveBeanPhotoChange } from "./bean-photo-save.js?v=1.18.12";
+import { normalizeBeanRecord, normalizeBeanTags, recordTime } from "./bean-record.js?v=1.18.12";
+import { el, on, renderEmpty, renderEmptyAction } from "./dom.js?v=1.18.12";
+import { renderCareHome, renderMaintenanceView } from "./maintenance-view.js?v=1.18.12";
+import { fetchUserProfile, saveUserProfile } from "./profile-repository.js?v=1.18.12";
+import { navigate } from "./router.js?v=1.18.12";
+import { createShot, createShotId, deleteShot as deleteShotRecord, fetchShotsForUser, updateShot } from "./shot-repository.js?v=1.18.12";
+import { renderBiancaPlan, renderBiancaReference, renderElizabethPlan, renderElizabethReference, renderTuningStart } from "./tuning-view.js?v=1.18.12";
+import { tuningBeans, latestTuningShot, tuningRoast } from "./tuning-session.js?v=1.18.12";
+import { getBrewAdvice } from "./brew-advice.js?v=1.18.12";
+import { filterShotTrends, recommendStartingGrind, summarizeBasketResults, summarizeGrindFrequency, summarizeShotPatterns, validateShot } from "./shot-analytics.js?v=1.18.12";
+import { convertTemperature, diagnoseElizabethShot } from "./elizabeth-tuning.js?v=1.18.12";
+import { diagnoseBiancaShot } from "./bianca-tuning.js?v=1.18.12";
 import {
     createDefaultUserProfile,
     localDateKey,
@@ -52,16 +52,16 @@ import {
     normalizeUserProfile,
     presetDueDate,
     recordMachineId
-} from "./machine-config.js?v=1.18.11";
+} from "./machine-config.js?v=1.18.12";
 
-import { calculateStartingPoint, normalizeStartingSetup } from "./starting-point.js?v=1.18.11";
-import { readStartingSetup, renderStartingBasketOptions, renderStartingBeans, renderStartingResult, renderStartingSetup } from "./starting-point-view.js?v=1.18.11";
+import { calculateStartingPoint, normalizeStartingSetup } from "./starting-point.js?v=1.18.12";
+import { readStartingSetup, renderStartingBasketOptions, renderStartingBeans, renderStartingResult, renderStartingSetup } from "./starting-point-view.js?v=1.18.12";
 
-import { applyProgrammedShotTime, clearProgrammedShotTime, lastLoggedShot, newShotProfile, programmedShotSeconds, readShotMeasurements, renderLastLoggedShot, renderShotFieldErrors, renderShotSaveError } from "./shot-form-view.js?v=1.18.11";
+import { applyProgrammedShotTime, clearProgrammedShotTime, lastLoggedShot, newShotProfile, programmedShotSeconds, readShotMeasurements, renderLastLoggedShot, renderShotFieldErrors, renderShotSaveError } from "./shot-form-view.js?v=1.18.12";
 
-import { bagBrewSetup, basketFor, setupRecipe } from "./brew-setup.js?v=1.18.11";
-import { recipeWithBestGrind } from "./best-shot.js?v=1.18.11";
-import { readBagSetup, renderBagSetup, renderGrindSuggestion, renderHomeBrewSetup, renderShotBaskets } from "./brew-setup-view.js?v=1.18.11";
+import { bagBrewSetup, basketFor, setupRecipe } from "./brew-setup.js?v=1.18.12";
+import { recipeWithBestGrind } from "./best-shot.js?v=1.18.12";
+import { readBagSetup, renderBagSetup, renderGrindSuggestion, renderHomeBrewSetup, renderShotBaskets } from "./brew-setup-view.js?v=1.18.12";
 
 // App State
 let currentUser = null;
@@ -878,11 +878,12 @@ const app = {
         if (currentActiveBean?.archived === true) return app.newBagFromBean(currentActiveBean.id);
         haptic('light');
         app.resetShotErrors();
+        const machineId = activeMachineId();
         const machineProfile = activeMachineProfile();
-        const saved = useSavedSetup ? bagBrewSetup(currentActiveBean, activeMachineId()) : null;
-        const recipeShot = firstShot || recipeWithBestGrind(currentActiveBean, logsCache, activeMachineId(),
+        const saved = useSavedSetup ? bagBrewSetup(currentActiveBean, machineId) : null;
+        const recipeShot = firstShot || recipeWithBestGrind(currentActiveBean, logsCache, machineId,
             saved ? setupRecipe(saved) : currentRecipeShot && { shot: currentRecipeShot })?.shot;
-        renderShotBaskets(activeMachineId(), userProfile.startingPoints[activeMachineId()].ownedBasketIds, firstShot?.basket?.id || saved?.basketId || recipeShot?.basketId || '');
+        renderShotBaskets(machineId, userProfile.startingPoints[machineId].ownedBasketIds, firstShot?.basket?.id || saved?.basketId || recipeShot?.basketId || '');
         document.getElementById('input-shot-tamp').value = saved ? saved.tampForceLb ?? '' : recipeShot?.tampForceLb ?? 25;
         updateTemperatureUnitLabels(machineProfile.temperatureUnit);
         app.applyMachineUi();
@@ -891,7 +892,6 @@ const app = {
         document.getElementById('input-log-bean-id').value = currentActiveBean?.id || '';
         document.getElementById('input-log-shot-id').value = '';
         document.getElementById('log-display-date').innerText = currentActiveBean?.currentRoastDate || "N/A";
-        renderLastLoggedShot(lastLoggedShot(currentActiveBean, logsCache, activeMachineId()));
         const defDose = userProfile.defaultDose || 18;
         document.getElementById('input-shot-dose').value = recipeShot?.dose || defDose;
         const yieldInput = document.getElementById('input-shot-yield');
@@ -901,12 +901,12 @@ const app = {
         yieldHint.textContent = recipeShot?.yield ? `Recipe target: ${recipeShot.yield}g. Enter the actual yield.` : '';
         yieldHint.classList.toggle('hidden', !recipeShot?.yield);
         const suggestion = app.grindSuggestion(currentActiveBean, saved);
-        document.getElementById('input-shot-grind').value = recipeShot?.grind === '' ? suggestion?.grind ?? ''
-            : recipeShot?.grind ?? logsCache.find(log => recordMachineId(log) === activeMachineId())?.grind ?? '';
+        const grind = recipeShot?.grind === '' ? suggestion?.grind ?? '' : recipeShot?.grind ?? '';
+        document.getElementById('input-shot-grind').value = grind;
         clearProgrammedShotTime();
         document.getElementById('input-shot-time').value = '';
         document.getElementById('input-shot-time').placeholder = recipeShot?.time || '30';
-        const requestedProfile = firstShot?.profileUsed || newShotProfile(currentActiveBean, logsCache, activeMachineId(), recipeShot);
+        const requestedProfile = newShotProfile(machineId, recipeShot);
         document.getElementById('input-shot-profile').value = [...document.getElementById('input-shot-profile').options].some(option => option.value === requestedProfile && !option.hidden) ? requestedProfile : 'manual';
         document.getElementById('input-shot-taste').value = '';
         const recipeTemperature = recipeShot?.brewTemperature && recipeShot.temperatureUnit && recipeShot.temperatureUnit !== machineProfile.temperatureUnit
@@ -916,11 +916,25 @@ const app = {
         document.getElementById('input-shot-pressure').value = machineProfile.observedPressure;
         document.getElementById('input-shot-first-drop').value = '';
         document.getElementById('input-shot-channeling').checked = false;
-        app.renderShotTimeProfiles(activeMachineId());
+        app.renderShotTimeProfiles(machineId);
         app.syncTimeFromProfile();
         document.getElementById('btn-save-shot').innerText = "Save Shot";
         document.getElementById('btn-delete-shot').classList.add('hidden');
         app.renderExtractionPreview();
+        const previous = lastLoggedShot(currentActiveBean, logsCache, machineId);
+        const offerPrevious = previous && useSavedSetup && !firstShot && recipeShot &&
+            (previous.profileUsed !== requestedProfile || previous.basketId !== recipeShot.basketId ||
+                Number(previous.dose) !== Number(recipeShot.dose) || grind === '' || Number(previous.grind) !== Number(grind));
+        renderLastLoggedShot(previous, machineId, offerPrevious ? useLast => {
+            const settings = useLast ? previous : recipeShot;
+            renderShotBaskets(machineId, userProfile.startingPoints[machineId].ownedBasketIds, settings.basketId || '');
+            document.getElementById('input-shot-dose').value = settings.dose;
+            document.getElementById('input-shot-grind').value = useLast ? previous.grind : grind;
+            document.getElementById('input-shot-profile').value = newShotProfile(machineId, settings);
+            document.getElementById('log-shot-title').innerText = useLast ? 'Repeat Last Shot' : 'New Shot from Recipe';
+            app.syncTimeFromProfile();
+            app.updateGrindSuggestion('shot');
+        } : null);
         app.router('log-shot');
         if (firstShot) renderGrindSuggestion('shot', null, { editing: true });
         else app.updateGrindSuggestion('shot');
@@ -1742,6 +1756,7 @@ observeAuthState(async u => {
     collectionScope = 'current';
     finishedSearch = '';
     app.resetShotErrors();
+    renderLastLoggedShot(null);
     collectionNotice = null;
     beanActionsPending.clear();
     catalogBeans = [];
