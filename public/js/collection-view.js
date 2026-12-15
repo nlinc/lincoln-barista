@@ -1,7 +1,7 @@
-import { normalizeBeanRecord, recordTime, resolveBeanImpression } from "./bean-record.js?v=1.18.12";
-export { resolveBeanImpression } from "./bean-record.js?v=1.18.12";
+import { normalizeBeanRecord, recordTime, resolveBeanImpression } from "./bean-record.js?v=1.18.13";
+export { resolveBeanImpression } from "./bean-record.js?v=1.18.13";
 
-import { el, renderEmptyAction } from "./dom.js?v=1.18.12";
+import { el, renderEmptyAction } from "./dom.js?v=1.18.13";
 
 const roastColor = (level = "Medium") => ({
     Light: "#f59e0b",

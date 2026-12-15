@@ -3,8 +3,8 @@
  * Modularized and Optimized for Mobile. v1.3.5 - UI Logic Refinement.
  */
 
-import { observeAuthState, signInWithGoogle, signOutUser } from "./auth-repository.js?v=1.18.12";
-import { chartOptions, renderAnalyticsFilters, renderAnalyticsMetrics, renderBasketComparison, renderPatternList } from "./analytics-view.js?v=1.18.12";
+import { observeAuthState, signInWithGoogle, signOutUser } from "./auth-repository.js?v=1.18.13";
+import { chartOptions, renderAnalyticsFilters, renderAnalyticsMetrics, renderBasketComparison, renderPatternList } from "./analytics-view.js?v=1.18.13";
 import {
     archiveBean,
     createBean,
@@ -16,7 +16,7 @@ import {
     saveBeanBrewSetup,
     updateBean,
     uploadBeanPhoto
-} from "./bean-repository.js?v=1.18.12";
+} from "./bean-repository.js?v=1.18.13";
 import {
     renderBeanAge,
     renderBeanIdentity,
@@ -25,24 +25,24 @@ import {
     renderDialInSummary as renderDialInSummaryView,
     renderMachineBadge,
     renderShotHistory
-} from "./bean-detail-view.js?v=1.18.12";
-import { createMaintenanceRecord, deleteMaintenanceRecord, fetchMaintenanceForUser } from "./maintenance-repository.js?v=1.18.12";
-import { renderBeanCollection, resolveBeanImpression, selectHomeBean, selectVisibleBeans } from "./collection-view.js?v=1.18.12";
-import { cleanCatalogText, renderBeanCatalog, renderBeanMatchHint, reusableBeanDetails } from "./bean-catalog-view.js?v=1.18.12";
-import { csvText, shotExportRow } from "./csv-export.js?v=1.18.12";
-import { saveBeanPhotoChange } from "./bean-photo-save.js?v=1.18.12";
-import { normalizeBeanRecord, normalizeBeanTags, recordTime } from "./bean-record.js?v=1.18.12";
-import { el, on, renderEmpty, renderEmptyAction } from "./dom.js?v=1.18.12";
-import { renderCareHome, renderMaintenanceView } from "./maintenance-view.js?v=1.18.12";
-import { fetchUserProfile, saveUserProfile } from "./profile-repository.js?v=1.18.12";
-import { navigate } from "./router.js?v=1.18.12";
-import { createShot, createShotId, deleteShot as deleteShotRecord, fetchShotsForUser, updateShot } from "./shot-repository.js?v=1.18.12";
-import { renderBiancaPlan, renderBiancaReference, renderElizabethPlan, renderElizabethReference, renderTuningStart } from "./tuning-view.js?v=1.18.12";
-import { tuningBeans, latestTuningShot, tuningRoast } from "./tuning-session.js?v=1.18.12";
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.12";
-import { filterShotTrends, recommendStartingGrind, summarizeBasketResults, summarizeGrindFrequency, summarizeShotPatterns, validateShot } from "./shot-analytics.js?v=1.18.12";
-import { convertTemperature, diagnoseElizabethShot } from "./elizabeth-tuning.js?v=1.18.12";
-import { diagnoseBiancaShot } from "./bianca-tuning.js?v=1.18.12";
+} from "./bean-detail-view.js?v=1.18.13";
+import { createMaintenanceRecord, deleteMaintenanceRecord, fetchMaintenanceForUser } from "./maintenance-repository.js?v=1.18.13";
+import { renderBeanCollection, resolveBeanImpression, selectHomeBean, selectVisibleBeans } from "./collection-view.js?v=1.18.13";
+import { cleanCatalogText, renderBeanCatalog, renderBeanMatchHint, reusableBeanDetails } from "./bean-catalog-view.js?v=1.18.13";
+import { csvText, shotExportRow } from "./csv-export.js?v=1.18.13";
+import { saveBeanPhotoChange } from "./bean-photo-save.js?v=1.18.13";
+import { normalizeBeanRecord, normalizeBeanTags, recordTime } from "./bean-record.js?v=1.18.13";
+import { el, on, renderEmpty, renderEmptyAction } from "./dom.js?v=1.18.13";
+import { renderCareHome, renderMaintenanceView } from "./maintenance-view.js?v=1.18.13";
+import { fetchUserProfile, saveUserProfile } from "./profile-repository.js?v=1.18.13";
+import { navigate } from "./router.js?v=1.18.13";
+import { createShot, createShotId, deleteShot as deleteShotRecord, fetchShotsForUser, updateShot } from "./shot-repository.js?v=1.18.13";
+import { renderBiancaPlan, renderBiancaReference, renderElizabethPlan, renderElizabethReference, renderTuningStart } from "./tuning-view.js?v=1.18.13";
+import { tuningBeans, latestTuningShot, tuningRoast } from "./tuning-session.js?v=1.18.13";
+import { getBrewAdvice } from "./brew-advice.js?v=1.18.13";
+import { filterShotTrends, recommendStartingGrind, summarizeBasketResults, summarizeGrindFrequency, summarizeShotPatterns } from "./shot-analytics.js?v=1.18.13";
+import { convertTemperature, diagnoseElizabethShot } from "./elizabeth-tuning.js?v=1.18.13";
+import { diagnoseBiancaShot } from "./bianca-tuning.js?v=1.18.13";
 import {
     createDefaultUserProfile,
     localDateKey,
@@ -52,16 +52,16 @@ import {
     normalizeUserProfile,
     presetDueDate,
     recordMachineId
-} from "./machine-config.js?v=1.18.12";
+} from "./machine-config.js?v=1.18.13";
 
-import { calculateStartingPoint, normalizeStartingSetup } from "./starting-point.js?v=1.18.12";
-import { readStartingSetup, renderStartingBasketOptions, renderStartingBeans, renderStartingResult, renderStartingSetup } from "./starting-point-view.js?v=1.18.12";
+import { calculateStartingPoint, normalizeStartingSetup } from "./starting-point.js?v=1.18.13";
+import { readStartingSetup, renderStartingBasketOptions, renderStartingBeans, renderStartingResult, renderStartingSetup } from "./starting-point-view.js?v=1.18.13";
 
-import { applyProgrammedShotTime, clearProgrammedShotTime, lastLoggedShot, newShotProfile, programmedShotSeconds, readShotMeasurements, renderLastLoggedShot, renderShotFieldErrors, renderShotSaveError } from "./shot-form-view.js?v=1.18.12";
+import { applyProgrammedShotTime, clearProgrammedShotTime, lastLoggedShot, newShotProfile, programmedShotSeconds, readShotMeasurements, renderLastLoggedShot, renderShotFieldErrors, renderShotSaveError, revealShotError, shotFormErrors } from "./shot-form-view.js?v=1.18.13";
 
-import { bagBrewSetup, basketFor, setupRecipe } from "./brew-setup.js?v=1.18.12";
-import { recipeWithBestGrind } from "./best-shot.js?v=1.18.12";
-import { readBagSetup, renderBagSetup, renderGrindSuggestion, renderHomeBrewSetup, renderShotBaskets } from "./brew-setup-view.js?v=1.18.12";
+import { bagBrewSetup, basketFor, setupRecipe } from "./brew-setup.js?v=1.18.13";
+import { recipeWithBestGrind } from "./best-shot.js?v=1.18.13";
+import { readBagSetup, renderBagSetup, renderGrindSuggestion, renderHomeBrewSetup, renderShotBaskets } from "./brew-setup-view.js?v=1.18.13";
 
 // App State
 let currentUser = null;
@@ -959,7 +959,7 @@ const app = {
         app.syncTimeFromProfile();
     },
     renderExtractionPreview: () => {
-        if (shotValidationShown) renderShotFieldErrors(validateShot(readShotMeasurements()).fieldErrors);
+        if (shotValidationShown) renderShotFieldErrors(shotFormErrors(readShotMeasurements(), document.getElementById('input-shot-tamp')));
         const t = document.getElementById('input-shot-time').value;
         const d = document.getElementById('input-shot-dose').value;
         const y = document.getElementById('input-shot-yield').value;
@@ -1017,12 +1017,10 @@ const app = {
                 date: existing?.date || new Date(),
                 roastDate: existing?.roastDate ?? currentActiveBean?.currentRoastDate ?? 'Unknown'
             };
-            const tamp = document.getElementById('input-shot-tamp');
-            if (!tamp.checkValidity()) { tamp.closest('details').open = true; tamp.reportValidity(); return; }
-            const validation = validateShot(data);
+            const fieldErrors = shotFormErrors(data, document.getElementById('input-shot-tamp'));
             shotValidationShown = true;
-            renderShotFieldErrors(validation.fieldErrors, !validation.valid);
-            if (!validation.valid) return;
+            renderShotFieldErrors(fieldErrors, true);
+            if (Object.keys(fieldErrors).length) return;
             let shotId = sId;
             if(sId) {
                 await updateShot(sId, data);
@@ -1851,6 +1849,8 @@ on("btn-tuning-open-settings", "click", () => app.openSettings());
 on("btn-bianca-tuning-open-settings", "click", () => app.openSettings());
 on("btn-refresh-app", "click", () => window.location.reload());
 window.visualViewport?.addEventListener("resize", syncKeyboardInset);
+window.visualViewport?.addEventListener("resize", revealShotError);
+on("view-log-shot", "focusin", revealShotError);
 window.visualViewport?.addEventListener("scroll", syncKeyboardInset);
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && currentUser) app.renderCareHome();

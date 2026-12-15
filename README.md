@@ -154,3 +154,7 @@ Log shot opens with the grind, dose and machine program shown on the bag. The be
 If the last complete shot used different settings, choose **Use last shot settings** to bring over its basket, dose, grind and program, or **Use recipe settings** to switch back. Both choices leave measured yield for you to enter. Elizabeth P1 and P2 use the current programmed seconds. Manual and Bianca require your time. A shot without a recognized program remains visible as a reference.
 
 On screens up to 780 pixels tall, Cleaning tasks starts closed to leave room for Log shot. The count and names of overdue scheduled tasks stay visible. Open the checklist to mark them done. The checklist keeps your choice while the collection updates in the same mode.
+
+## v1.18.13 shot entry on short screens
+
+If Save Shot or Update Log finds a missing or invalid measurement, the form focuses the first field that needs attention and brings its message above the action buttons. A missing yield asks for the actual weight in grams. The recipe target stays a hint. A tamper setting outside the allowed range or step opens the optional section when it needs attention. Correct the field and save again.

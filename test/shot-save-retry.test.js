@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { validateShot } from '../public/js/shot-analytics.js';
+import { shotFormErrors } from '../public/js/shot-form-view.js';
 
 const source = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
 const repository = readFileSync(new URL('../public/js/shot-repository.js', import.meta.url), 'utf8');
@@ -23,7 +23,7 @@ function controller({ write, grind } = {}) {
     const context = { app, document, currentUser: { uid: 'owner' }, currentActiveBean: { currentRoastDate: '2026-10-01' },
         logsCache: cache, allLogsCache: cache, catalogBeans: [], newShotDraft: null, shotFormGeneration: 0, shotValidationShown: false,
         activeMachineId: () => 'elizabeth', activeMachineProfile: () => ({ temperatureUnit: 'F' }), recordMachineId: x => x?.machineId || 'elizabeth',
-        createShotId: () => `shot-${++allocated}`, validateShot, haptic() {}, renderShotFieldErrors() {},
+        createShotId: () => `shot-${++allocated}`, shotFormErrors, haptic() {}, renderShotFieldErrors() {},
         renderShotSaveError: error => { if (error) errors.push(error); },
         createShot: async (id, data) => {
             // Model the baseline auto-ID interface as well as the stable-ID correction.
