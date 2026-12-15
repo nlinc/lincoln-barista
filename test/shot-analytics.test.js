@@ -66,7 +66,7 @@ describe("shot analytics", () => {
         assert.deepEqual(result.fieldErrors, {
             time: 'Time must be greater than zero.',
             dose: 'Dose must be greater than zero.',
-            yield: 'Yield must be greater than zero.'
+            yield: 'Enter the actual yield in grams.'
         });
         assert.deepEqual(validateShot({ grind: '', time: '30', dose: '18', yield: '36' }).fieldErrors,
             { grind: 'Enter a valid grind setting.' });

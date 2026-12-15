@@ -790,7 +790,8 @@ input.visually-hidden {
     }
     #view-log-shot {
         padding-top: 0.85rem;
-        padding-bottom: calc(104px + env(safe-area-inset-bottom));
+        padding-bottom: calc(10rem + env(safe-area-inset-bottom));
+        overflow-wrap: anywhere;
     }
     #view-log-shot .mobile-view-header { margin-bottom: 0.8rem; }
     #view-log-shot .mobile-back-btn, #view-log-shot .mobile-header-kicker, #view-log-shot .mobile-header-context { display: block; }
@@ -804,10 +805,11 @@ input.visually-hidden {
     }
     #view-log-shot .batch-summary .field-kicker { margin-bottom: 0; }
     #view-log-shot .batch-summary .primary-value { font-size: 0.9rem; color: var(--text-secondary); }
+    #view-log-shot .shot-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7rem, 40%)), 1fr)); }
     #view-log-shot .shot-grid input { min-height: 58px; padding: 0 0.75rem; font-size: 1.5rem !important; }
     #view-log-shot .shot-grid label, #view-log-shot .shot-grid .form-label { margin-bottom: 0.35rem; }
-    #view-log-shot .shot-time-presets { justify-content: space-between; margin-top: 0.65rem; }
-    #view-log-shot .mini-actions { gap: 0.2rem !important; }
+    #view-log-shot .shot-time-presets { flex-wrap: wrap; justify-content: space-between; margin-top: 0.65rem; }
+    #view-log-shot .mini-actions { gap: 0.2rem !important; flex-wrap: wrap; }
     #view-log-shot .mini-actions .small-btn { min-width: 44px; min-height: 44px; padding: 0.25rem 0.45rem !important; }
     #view-log-shot .shot-observations summary { padding-top: 0.9rem; }
     #view-log-shot .shot-observation-fields { padding-top: 0.75rem; }
@@ -816,10 +818,11 @@ input.visually-hidden {
     #view-log-shot .shot-actions {
         position: fixed; left: 0; right: 0; bottom: var(--keyboard-inset, 0px); z-index: 1500;
         display: grid; grid-template-columns: minmax(0, 1fr) auto;
-        margin: 0; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+        margin: 0; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
         background: rgba(12,10,9,0.94); border-top: 1px solid var(--panel-border);
         -webkit-backdrop-filter: none; backdrop-filter: none;
     }
+    #view-log-shot .shot-actions button { min-width: 0; padding: 0.5rem 12px; overflow-wrap: anywhere; }
     #view-log-shot .shot-actions #btn-save-shot { max-width: none !important; min-height: 52px; }
     #view-log-shot .shot-actions #btn-cancel-shot { width: auto !important; min-height: 52px; }
     #view-log-shot .shot-actions #btn-delete-shot { grid-column: 1 / -1; }

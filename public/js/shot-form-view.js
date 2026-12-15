@@ -1,7 +1,7 @@
-import { normalizeRoastDate, recordTime } from "./bean-record.js?v=1.18.12";
-import { recordMachineId } from "./machine-config.js?v=1.18.12";
-import { profilesFor } from "./brew-setup.js?v=1.18.12";
-import { validateShot } from "./shot-analytics.js?v=1.18.12";
+import { normalizeRoastDate, recordTime } from "./bean-record.js?v=1.18.13";
+import { recordMachineId } from "./machine-config.js?v=1.18.13";
+import { profilesFor } from "./brew-setup.js?v=1.18.13";
+import { validateShot } from "./shot-analytics.js?v=1.18.13";
 
 const shotMatchesBatch = (shot, bean, machineId) => shot.beanId === bean.id && recordMachineId(shot) === machineId &&
     normalizeRoastDate(shot.roastDate) === normalizeRoastDate(bean.currentRoastDate);
@@ -40,23 +40,52 @@ export const newShotProfile = (machineId, recipe) => {
 };
 
 const measurementFields = ['grind', 'time', 'dose', 'yield'];
+const shotFields = [...measurementFields, 'tamp'];
+
+export const shotFormErrors = (measurements, tamp) => {
+    const { fieldErrors } = validateShot(measurements);
+    if (!tamp.checkValidity()) fieldErrors.tamp = 'Use 5–100 lb in half-pound steps, or leave blank.';
+    return fieldErrors;
+};
+
+// Focus alone can leave a field behind the fixed actions, especially when editing.
+export const revealShotError = () => {
+    const input = document.activeElement;
+    const field = shotFields.find(key => input?.id === `input-shot-${key}`);
+    if (!field || input.getAttribute('aria-invalid') !== 'true') return;
+    const viewport = window.visualViewport;
+    const actions = document.querySelector('#view-log-shot .shot-actions');
+    const top = Math.max(viewport?.offsetTop ?? 0, document.getElementById('top-bar').getBoundingClientRect().bottom);
+    const bottom = Math.min(viewport ? viewport.offsetTop + viewport.height : window.innerHeight,
+        window.getComputedStyle(actions).position === 'fixed' ? actions.getBoundingClientRect().top : window.innerHeight);
+    const start = input.getBoundingClientRect().top;
+    const end = document.getElementById(`shot-${field}-error`).getBoundingClientRect().bottom;
+    if (start < top + 8 || end > bottom - 8) {
+        const target = Math.max(top + 8, (top + bottom - (end - start)) / 2);
+        window.scrollBy({ top: start - target, behavior: 'instant' });
+    }
+};
 
 export const readShotMeasurements = () => Object.fromEntries(measurementFields.map(field =>
     [field, document.getElementById(`input-shot-${field}`).value.trim()]));
 
 export const renderShotFieldErrors = (fieldErrors = {}, focus = false) => {
-    for (const field of measurementFields) {
+    for (const field of shotFields) {
         const input = document.getElementById(`input-shot-${field}`);
         const error = document.getElementById(`shot-${field}-error`);
         const message = fieldErrors[field] || '';
-        error.textContent = message;
+        if (error.textContent !== message) error.textContent = message;
         error.hidden = !message;
         if (message) input.setAttribute('aria-invalid', 'true');
         else input.removeAttribute('aria-invalid');
     }
     if (focus) {
-        const field = measurementFields.find(field => fieldErrors[field]);
-        if (field) document.getElementById(`input-shot-${field}`).focus();
+        const field = shotFields.find(field => fieldErrors[field]);
+        if (!field) return;
+        const input = document.getElementById(`input-shot-${field}`);
+        if (field === 'tamp') input.closest('details').open = true;
+        input.focus({ preventScroll: true });
+        window.requestAnimationFrame(revealShotError);
     }
 };
 

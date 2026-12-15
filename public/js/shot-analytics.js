@@ -1,6 +1,6 @@
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.12";
-import { basketFor } from "./brew-setup.js?v=1.18.12";
-import { recordMachineId } from "./machine-config.js?v=1.18.12";
+import { getBrewAdvice } from "./brew-advice.js?v=1.18.13";
+import { basketFor } from "./brew-setup.js?v=1.18.13";
+import { recordMachineId } from "./machine-config.js?v=1.18.13";
 
 const DAY_MS = 86400000;
 
@@ -86,9 +86,12 @@ export const validateShot = (shot) => {
     const fieldErrors = {};
 
     if (grind === null) fieldErrors.grind = "Enter a valid grind setting.";
-    if (time === null || time <= 0) fieldErrors.time = "Time must be greater than zero.";
-    if (dose === null || dose <= 0) fieldErrors.dose = "Dose must be greater than zero.";
-    if (yieldValue === null || yieldValue <= 0) fieldErrors.yield = "Yield must be greater than zero.";
+    if (time === null) fieldErrors.time = "Enter the shot time in seconds.";
+    else if (time <= 0) fieldErrors.time = "Time must be greater than zero.";
+    if (dose === null) fieldErrors.dose = "Enter the dose in grams.";
+    else if (dose <= 0) fieldErrors.dose = "Dose must be greater than zero.";
+    if (yieldValue === null) fieldErrors.yield = "Enter the actual yield in grams.";
+    else if (yieldValue <= 0) fieldErrors.yield = "Yield must be greater than zero.";
     const errors = Object.values(fieldErrors);
 
     return {
