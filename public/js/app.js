@@ -3,8 +3,8 @@
  * Modularized and Optimized for Mobile. v1.3.5 - UI Logic Refinement.
  */
 
-import { observeAuthState, signInWithGoogle, signOutUser } from "./auth-repository.js?v=1.18.14";
-import { chartOptions, renderAnalyticsFilters, renderAnalyticsMetrics, renderBasketComparison, renderPatternList } from "./analytics-view.js?v=1.18.14";
+import { observeAuthState, signInWithGoogle, signOutUser } from "./auth-repository.js?v=2.0.0";
+import { chartOptions, renderAnalyticsFilters, renderAnalyticsMetrics, renderBasketComparison, renderPatternList } from "./analytics-view.js?v=2.0.0";
 import {
     archiveBean,
     createBean,
@@ -16,7 +16,7 @@ import {
     saveBeanBrewSetup,
     updateBean,
     uploadBeanPhoto
-} from "./bean-repository.js?v=1.18.14";
+} from "./bean-repository.js?v=2.0.0";
 import {
     renderBeanAge,
     renderBeanIdentity,
@@ -25,24 +25,24 @@ import {
     renderDialInSummary as renderDialInSummaryView,
     renderMachineBadge,
     renderShotHistory
-} from "./bean-detail-view.js?v=1.18.14";
-import { createMaintenanceRecord, deleteMaintenanceRecord, fetchMaintenanceForUser } from "./maintenance-repository.js?v=1.18.14";
-import { renderBeanCollection, resolveBeanImpression, selectHomeBean, selectVisibleBeans } from "./collection-view.js?v=1.18.14";
-import { cleanCatalogText, renderBeanCatalog, renderBeanMatchHint, reusableBeanDetails } from "./bean-catalog-view.js?v=1.18.14";
-import { csvText, shotExportRow } from "./csv-export.js?v=1.18.14";
-import { saveBeanPhotoChange } from "./bean-photo-save.js?v=1.18.14";
-import { normalizeBeanRecord, normalizeBeanTags, recordTime } from "./bean-record.js?v=1.18.14";
-import { el, on, renderEmpty, renderEmptyAction } from "./dom.js?v=1.18.14";
-import { renderCareHome, renderMaintenanceView } from "./maintenance-view.js?v=1.18.14";
-import { fetchUserProfile, saveUserProfile } from "./profile-repository.js?v=1.18.14";
-import { navigate } from "./router.js?v=1.18.14";
-import { createShot, createShotId, deleteShot as deleteShotRecord, fetchShotsForUser, updateShot } from "./shot-repository.js?v=1.18.14";
-import { renderBiancaPlan, renderBiancaReference, renderElizabethPlan, renderElizabethReference, renderTuningStart } from "./tuning-view.js?v=1.18.14";
-import { tuningBeans, latestTuningShot, tuningRoast } from "./tuning-session.js?v=1.18.14";
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.14";
-import { filterShotTrends, recommendStartingGrind, summarizeBasketResults, summarizeGrindFrequency, summarizeShotPatterns } from "./shot-analytics.js?v=1.18.14";
-import { convertTemperature, diagnoseElizabethShot } from "./elizabeth-tuning.js?v=1.18.14";
-import { diagnoseBiancaShot } from "./bianca-tuning.js?v=1.18.14";
+} from "./bean-detail-view.js?v=2.0.0";
+import { createMaintenanceRecord, deleteMaintenanceRecord, fetchMaintenanceForUser } from "./maintenance-repository.js?v=2.0.0";
+import { renderBeanCollection, resolveBeanImpression, selectHomeBean, selectVisibleBeans } from "./collection-view.js?v=2.0.0";
+import { cleanCatalogText, renderBeanCatalog, renderBeanMatchHint, reusableBeanDetails } from "./bean-catalog-view.js?v=2.0.0";
+import { csvText, shotExportRow } from "./csv-export.js?v=2.0.0";
+import { saveBeanPhotoChange } from "./bean-photo-save.js?v=2.0.0";
+import { normalizeBeanRecord, normalizeBeanTags, recordTime } from "./bean-record.js?v=2.0.0";
+import { el, on, renderEmpty, renderEmptyAction } from "./dom.js?v=2.0.0";
+import { renderCareHome, renderMaintenanceView } from "./maintenance-view.js?v=2.0.0";
+import { fetchUserProfile, saveUserProfile } from "./profile-repository.js?v=2.0.0";
+import { navigate } from "./router.js?v=2.0.0";
+import { createShot, createShotId, deleteShot as deleteShotRecord, fetchShotsForUser, updateShot } from "./shot-repository.js?v=2.0.0";
+import { renderBiancaPlan, renderBiancaReference, renderElizabethPlan, renderElizabethReference, renderTuningStart } from "./tuning-view.js?v=2.0.0";
+import { tuningBeans, latestTuningShot, tuningRoast } from "./tuning-session.js?v=2.0.0";
+import { getBrewAdvice } from "./brew-advice.js?v=2.0.0";
+import { filterShotTrends, recommendStartingGrind, summarizeBasketResults, summarizeGrindFrequency, summarizeShotPatterns } from "./shot-analytics.js?v=2.0.0";
+import { convertTemperature, diagnoseElizabethShot } from "./elizabeth-tuning.js?v=2.0.0";
+import { diagnoseBiancaShot } from "./bianca-tuning.js?v=2.0.0";
 import {
     createDefaultUserProfile,
     localDateKey,
@@ -52,16 +52,16 @@ import {
     normalizeUserProfile,
     presetDueDate,
     recordMachineId
-} from "./machine-config.js?v=1.18.14";
+} from "./machine-config.js?v=2.0.0";
 
-import { calculateStartingPoint, normalizeStartingSetup } from "./starting-point.js?v=1.18.14";
-import { readStartingSetup, renderStartingBasketOptions, renderStartingBeans, renderStartingResult, renderStartingSetup } from "./starting-point-view.js?v=1.18.14";
+import { calculateStartingPoint, normalizeStartingSetup } from "./starting-point.js?v=2.0.0";
+import { readStartingSetup, renderStartingBasketOptions, renderStartingBeans, renderStartingResult, renderStartingSetup } from "./starting-point-view.js?v=2.0.0";
 
-import { applyProgrammedShotTime, clearProgrammedShotTime, lastLoggedShot, newShotProfile, programmedShotSeconds, readShotMeasurements, renderLastLoggedShot, renderShotFieldErrors, renderShotSaveError, revealShotError, shotFormErrors } from "./shot-form-view.js?v=1.18.14";
+import { applyProgrammedShotTime, clearProgrammedShotTime, lastLoggedShot, newShotProfile, programmedShotSeconds, readShotMeasurements, renderLastLoggedShot, renderShotFieldErrors, renderShotSaveError, revealShotError, shotFormErrors } from "./shot-form-view.js?v=2.0.0";
 
-import { bagBrewSetup, basketFor, setupRecipe } from "./brew-setup.js?v=1.18.14";
-import { recipeForNextShot } from "./best-shot.js?v=1.18.14";
-import { readBagSetup, renderBagSetup, renderGrindSuggestion, renderHomeBrewSetup, renderShotBaskets } from "./brew-setup-view.js?v=1.18.14";
+import { bagBrewSetup, basketFor, setupRecipe } from "./brew-setup.js?v=2.0.0";
+import { recipeForNextShot } from "./best-shot.js?v=2.0.0";
+import { readBagSetup, renderBagSetup, renderGrindSuggestion, renderHomeBrewSetup, renderShotBaskets } from "./brew-setup-view.js?v=2.0.0";
 
 // App State
 let currentUser = null;
@@ -96,6 +96,8 @@ let historyExpanded = false;
 let collectionExpanded = false;
 let collectionScope = 'current';
 let homeSetupBeanId = '';
+let counterDraft = null;
+let pendingMachine = null;
 let finishedSearch = '';
 let shotValidationShown = false;
 let newShotDraft = null;
@@ -216,6 +218,10 @@ const syncKeyboardInset = () => {
 const app = {
     // --- ROUTING ---
     router: (view, addToHistory) => {
+        if (view === 'list' && pendingMachine) {
+            if (pendingMachine.previous === userProfile) app.applyMachine(pendingMachine.next);
+            pendingMachine = null;
+        }
         navigate(view, addToHistory);
         if (view === 'detail') app.syncDetailLogButton();
         if (view === 'list' && currentUser) app.renderBeanList();
@@ -232,21 +238,31 @@ const app = {
     logout: () => { if(confirm("Logout?")) { haptic('heavy'); signOutUser().then(() => location.reload()); } },
     selectMachine: async (machineId) => {
         const nextId = machineId === "bianca" ? "bianca" : "elizabeth";
-        const oldId = activeMachineId();
-        userProfile.machineId = nextId;
+        const previous = userProfile;
+        const owner = currentUser;
+        const next = { ...userProfile, machineId: nextId };
         if (!userProfile.machineName || userProfile.machineName === "Lelit Elizabeth" || userProfile.machineName === "Lelit Bianca") {
-            userProfile.machineName = nextId === "bianca" ? "Lelit Bianca" : "Lelit Elizabeth";
+            next.machineName = nextId === "bianca" ? "Lelit Bianca" : "Lelit Elizabeth";
         }
-        await saveUserProfile(currentUser.uid, userProfile);
+        await saveUserProfile(owner.uid, next);
+        if (currentUser !== owner || previous !== userProfile) return;
+        // A slow save must not interrupt a form opened while the request was pending.
+        if (!['list', 'machine-select'].includes(document.body.dataset.view)) {
+            pendingMachine = { previous, next };
+            return;
+        }
+        app.applyMachine(next);
+        app.router('list', document.body.dataset.view !== 'list');
+    },
+    applyMachine: next => {
+        const oldId = activeMachineId();
+        userProfile = next;
         machineSelectionRequired = false;
-        if (oldId !== nextId) {
+        if (oldId !== activeMachineId()) {
             currentRecipeShot = null;
             logsCache = currentActiveBean ? app.logsForBean(currentActiveBean.id) : [];
         }
         app.applyMachineUi();
-        app.router('list');
-        app.renderBeanList();
-        app.renderCareHome();
     },
     applyMachineUi: () => {
         const isBianca = activeMachineId() === "bianca";
@@ -261,16 +277,23 @@ const app = {
     fetchAllLogs: (force = false) => {
         if (allLogsLoaded && !force) return Promise.resolve(allLogsCache);
         if (logsLoadPromise && !force) return logsLoadPromise;
-        logsLoadPromise = fetchShotsForUser(currentUser.uid).then(logs => {
+        const owner = currentUser;
+        logsLoadPromise = fetchShotsForUser(owner.uid).then(logs => {
+            if (owner !== currentUser) return [];
             allLogsCache = newestFirst(logs);
             allLogsLoaded = true;
             if (document.body.dataset.view === 'list') app.renderBeanList();
             return allLogsCache;
-        }).finally(() => { logsLoadPromise = null; });
+        }).finally(() => {
+            if (currentUser !== owner) return;
+            logsLoadPromise = null;
+            if (!allLogsLoaded && document.body.dataset.view === 'list') app.renderHomeSetup();
+        });
         return logsLoadPromise;
     },
     logsForBean: (beanId) => newestFirst(allLogsCache.filter(log => log.beanId === beanId && recordMachineId(log) === activeMachineId())),
     upsertCachedLog: (log) => {
+        counterDraft = null;
         const index = allLogsCache.findIndex(item => item.id === log.id);
         if (index >= 0) allLogsCache[index] = log;
         else allLogsCache.unshift(log);
@@ -375,13 +398,26 @@ const app = {
     renderHomeSetup: () => {
         const bean = collectionScope === 'current' ? selectHomeBean(catalogBeans, homeSetupBeanId) : null;
         if (collectionScope === 'current') homeSetupBeanId = bean?.id || '';
+        const scope = JSON.stringify([bean?.id, bean?.currentRoastDate, activeMachineId(),
+            bagBrewSetup(bean, activeMachineId()), userProfile.finerDirection, userProfile.defaultDose,
+            userProfile.startingPoints[activeMachineId()], userProfile.b1, userProfile.b2]);
+        if (counterDraft?.scope !== scope) counterDraft = null;
         renderHomeBrewSetup({
+            draft: counterDraft?.values,
+            onDraft: values => { counterDraft = values ? { scope, values } : null; },
             bean,
             beans: selectVisibleBeans(beans),
             machineId: activeMachineId(),
             logs: allLogsCache,
             finerDirection: userProfile.finerDirection,
             suggestion: app.grindSuggestion(bean, bagBrewSetup(bean, activeMachineId())),
+            profile: userProfile,
+            firstShot: bean ? app.firstShotRecipe(bean, allLogsLoaded, app.logsForBean(bean.id)) : null,
+            ready: allLogsLoaded,
+            loading: Boolean(logsLoadPromise) && !allLogsLoaded,
+            onRetry: () => app.fetchAllLogs().catch(() => showStatus("Couldn't load shots. Try again.", "error")),
+            onMachine: app.selectMachine,
+            onDetail: app.loadBeanDetail,
             onSelect: beanId => { homeSetupBeanId = beanId; app.renderHomeSetup(); },
             onSetup: async beanId => {
                 await app.loadBeanDetail(beanId);
@@ -391,9 +427,18 @@ const app = {
                 editor.scrollIntoView({ block: 'start', behavior: 'smooth' });
                 document.getElementById('bag-setup-basket').focus({ preventScroll: true });
             },
-            onLog: async beanId => {
+            onLog: async (beanId, settings, isTrial) => {
+                const owner = currentUser;
+                const machine = activeMachineId();
                 await app.loadBeanDetail(beanId);
-                if (currentActiveBean?.id === beanId && document.body.dataset.view === 'detail') app.openLogShot();
+                if (owner !== currentUser || machine !== activeMachineId() || currentActiveBean?.id !== beanId ||
+                    document.body.dataset.view !== 'detail') return;
+                app.openLogShot(true, settings);
+                document.getElementById('input-shot-pressure').value = '';
+                if (isTrial) {
+                    document.getElementById('log-shot-title').innerText = 'Log trial shot';
+                    document.getElementById('shot-yield-hint').textContent = `Trial target: ${settings.yield}g. Enter the actual yield.`;
+                }
             }
         });
     },
@@ -608,16 +653,11 @@ const app = {
         }
     },
 
-    renderFirstShotCard: (ready) => {
-        const bean = currentActiveBean;
+    firstShotRecipe: (bean, ready, logs) => {
         const time = programmedShotSeconds('p1', activeMachineId(), userProfile);
         if (!ready || !bean || bean.archived || activeMachineId() !== 'elizabeth' ||
             activeMachineProfile().machineVersion !== 'classic-v3' || !time ||
-            bagBrewSetup(bean, 'elizabeth') || logsCache.length) {
-            renderFirstShot(null);
-            app.syncDetailLogButton();
-            return;
-        }
+            bagBrewSetup(bean, 'elizabeth') || logs.length) return null;
 
         const dose = 16;
         const preferences = userProfile.startingPoints.elizabeth;
@@ -627,10 +667,14 @@ const app = {
         const baselineGrind = preferences.baselineGrind.trim();
         const grind = app.grindSuggestion(bean, { basketId: basket?.id, dose, ratio: 2 })?.grind ??
             (Number.isFinite(Number(baselineGrind)) ? baselineGrind : '');
-        renderFirstShot({
-            basket, dose, grind, time, yield: dose * 2, profileUsed: 'p1',
+        return {
+            basket, basketId: basket?.id || '', dose, grind, time, yield: dose * 2, profileUsed: 'p1',
             dark: /dark/i.test(bean.roastLevel)
-        }, plan => {
+        };
+    },
+
+    renderFirstShotCard: (ready) => {
+        renderFirstShot(app.firstShotRecipe(currentActiveBean, ready, logsCache), plan => {
             app.openLogShot(true, plan);
             document.getElementById(plan.grind === '' ? 'input-shot-grind' : 'input-shot-yield').focus();
         });
@@ -1772,6 +1816,9 @@ observeAuthState(async u => {
     catalogBeans = [];
     currentActiveBean = null;
     homeSetupBeanId = '';
+    counterDraft = null;
+    pendingMachine = null;
+    document.getElementById('home-shot-setup').replaceChildren();
     currentRecipeShot = null;
     logsCache = [];
     maintenanceRecords = [];
@@ -1839,7 +1886,12 @@ on("btn-analytics-all", "click", () => app.openAnalytics("all"));
 on('analytics-basket', 'change', event => { analyticsBasketId = event.target.value; app.openAnalytics(); });
 on('analytics-roast', 'change', event => { analyticsRoast = event.target.value; app.openAnalytics(); });
 on("btn-back-analytics", "click", () => app.router(analyticsReturnView === "detail" && currentActiveBean ? "detail" : "list"));
-document.querySelectorAll("[data-route]").forEach(b => b.onclick = () => app.router(b.dataset.route));
+document.querySelectorAll("[data-route]").forEach(b => b.onclick = () => {
+    if (b.matches('.header-nav') && document.body.dataset.view === 'list') {
+        document.querySelector('#view-list .section-toolbar').scrollIntoView();
+        document.getElementById('btn-current-beans').focus({ preventScroll: true });
+    } else app.router(b.dataset.route);
+});
 on("btn-time-1", "click", () => app.setTimeFromProfile(1)); on("btn-time-2", "click", () => app.setTimeFromProfile(2));
 document.querySelectorAll(".shot-preview-input").forEach(input => input.addEventListener("input", () => app.renderExtractionPreview()));
 on("input-shot-profile", "change", () => app.syncTimeFromProfile());

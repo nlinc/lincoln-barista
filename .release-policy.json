@@ -19,6 +19,18 @@
       "path": "js/app.js"
     },
     {
+      "source": "public/js/counter-scene-view.js",
+      "path": "js/counter-scene-view.js"
+    },
+    {
+      "source": "public/js/counter-view.js",
+      "path": "js/counter-view.js"
+    },
+    {
+      "source": "public/js/counter.js",
+      "path": "js/counter.js"
+    },
+    {
       "source": "public/js/auth-repository.js",
       "path": "js/auth-repository.js"
     },

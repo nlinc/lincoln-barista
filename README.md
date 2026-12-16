@@ -166,3 +166,9 @@ Home, the bag and Log shot now follow the latest complete, dated shot for that b
 A fast shot suggests one step finer and a slow shot suggests one step coarser. The step is 0.1 and follows your grinder direction in Settings. If 6.5 ran fast and 6.4 ran slow with the same basket, dose and program, repeat 6.4 once before reversing. Check puck prep and repeat if you recorded channeling. Once the shot is in range, keep that grind and confirm by taste.
 
 The new shot uses the recommended grind and the latest matching program. Saved dose and ratio stay fixed. Without a saved setup the yield hint uses 1:2. Actual yield stays blank. You can change the grind or use the previous shot’s settings before saving.
+
+## v2.0.0 espresso counter
+
+Choose the active bag and machine on Home. Drag the grinder left or right, use arrow keys on the dial, or edit the three numbers. **Reset** returns to the suggested recipe. **Log with trial** carries the chosen settings into the form. Enter the actual yield yourself. Elizabeth P1 and P2 retain their labeled programmed time. Pressing Preview never writes a shot.
+
+History compares complete shots for this bag, roast, machine and basket. Pin one, then scrub to another and replay it. Cup motion is an accelerated illustration of the result. No pressure or flow series is inferred. Estimates use the median of up to eight matching records, with at least three required. The disclosure beside each estimate explains the matching rules. Changing machines updates your active profile. A trial survives a trip to Settings within the same setup and is cleared on scope changes, recording a shot, sign-out or reload.

@@ -1,8 +1,9 @@
-import { el } from "./dom.js?v=1.18.14";
-import { basketFor, normalizeBrewSetup, profilesFor, setupRecipe } from "./brew-setup.js?v=1.18.14";
-import { recipeForNextShot } from "./best-shot.js?v=1.18.14";
-import { STARTING_BASKETS } from "./starting-point.js?v=1.18.14";
-import { convertTemperature } from "./elizabeth-tuning.js?v=1.18.14";
+import { renderCounter } from "./counter-view.js?v=2.0.0";
+import { el } from "./dom.js?v=2.0.0";
+import { basketFor, normalizeBrewSetup, profilesFor, setupRecipe } from "./brew-setup.js?v=2.0.0";
+import { recipeForNextShot } from "./best-shot.js?v=2.0.0";
+import { STARTING_BASKETS } from "./starting-point.js?v=2.0.0";
+import { convertTemperature } from "./elizabeth-tuning.js?v=2.0.0";
 
 export const renderShotBaskets = (machineId, ownedIds, selectedId = '') => {
     const picker = document.getElementById('input-shot-basket');
@@ -85,7 +86,7 @@ export const renderGrindSuggestion = (prefix, suggestion, { editing = false, loa
     button.textContent = suggestion ? `Use grind ${suggestion.grind}` : 'Use suggested grind';
 };
 
-export const renderHomeBrewSetup = ({ bean, beans, machineId, logs = [], finerDirection, suggestion, onSelect, onSetup, onLog }) => {
+export const renderHomeBrewSetup = ({ bean, beans, machineId, logs = [], finerDirection, suggestion, onSelect, ...counter }) => {
     const panel = document.getElementById('home-shot-setup');
     const restoreFocus = document.activeElement?.id === 'home-setup-bean';
     panel.hidden = !bean;
@@ -93,10 +94,10 @@ export const renderHomeBrewSetup = ({ bean, beans, machineId, logs = [], finerDi
     if (!bean) return;
     const setup = normalizeBrewSetup(bean.brewSetups?.[machineId], machineId);
     const recipe = recipeForNextShot(bean, logs, machineId, setupRecipe(setup), finerDirection);
-    panel.append(el('h2', 'home-setup-title', 'Shot setup'));
+    panel.append(el('h2', 'home-setup-title', 'Espresso counter'));
     if (beans.length > 1) {
         const field = el('div', 'home-setup-picker');
-        const label = el('label', '', 'Bean');
+        const label = el('label', '', 'Current bag');
         label.htmlFor = 'home-setup-bean';
         const picker = el('select');
         picker.id = 'home-setup-bean';
@@ -111,29 +112,5 @@ export const renderHomeBrewSetup = ({ bean, beans, machineId, logs = [], finerDi
         panel.append(field);
         if (restoreFocus) picker.focus({ preventScroll: true });
     } else panel.append(el('div', 'home-setup-bean-name', [bean.roaster, bean.name].filter(Boolean).join(' · ')));
-    panel.append(el('div', 'home-setup-copy', `${bean.roastLevel} roast`));
-    if (setup) {
-        panel.append(el('div', 'home-setup-copy', `${basketFor(setup.basketId, machineId).name} · ${setup.dose}g → ${Math.round(setup.dose * setup.ratio * 10) / 10}g · 1:${setup.ratio}`));
-    }
-    if (recipe?.reason) {
-        panel.append(el('div', 'home-setup-next', `Next grind ${recipe.shot.grind}`));
-        panel.append(el('div', 'home-setup-copy', recipe.reason));
-    } else if (setup) {
-        panel.append(el('div', 'home-setup-copy', recipe.bestShotId ? `Best shot grind ${recipe.shot.grind}` : setup.grind ? `Saved grind ${setup.grind}`
-            : suggestion ? `Suggested grind ${suggestion.grind} · ${suggestion.count} matching shots` : 'Starting grind: collecting matching shots'));
-    } else panel.append(el('div', 'home-setup-copy', recipe ? `${recipe.status === 'Best' ? 'Best' : 'Latest'} shot grind ${recipe.shot.grind}` : 'Choose a basket, dose and ratio for this bag.'));
-    const actions = el('div', 'home-setup-actions');
-    const edit = el('button', 'btn-secondary small-btn', setup ? 'Edit setup' : 'Set up shot');
-    edit.type = 'button';
-    edit.setAttribute('aria-label', `${setup ? 'Edit setup' : 'Set up shot'}: ${bean.name}`);
-    edit.addEventListener('click', () => onSetup(bean.id));
-    actions.append(edit);
-    if (setup || recipe) {
-        const log = el('button', 'btn-secondary small-btn', 'Log shot');
-        log.type = 'button';
-        log.setAttribute('aria-label', `Log shot: ${bean.name}`);
-        log.addEventListener('click', () => onLog(bean.id));
-        actions.append(log);
-    }
-    panel.append(actions);
+    renderCounter({ panel, bean, machineId, recipe, suggestion, logs, ...counter });
 };

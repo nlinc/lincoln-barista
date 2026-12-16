@@ -1,4 +1,4 @@
-import { normalizeStartingSetup } from "./starting-point.js?v=1.18.14";
+import { normalizeStartingSetup } from "./starting-point.js?v=2.0.0";
 
 const ELIZABETH_DEFAULTS = {
     machineVersion: "classic-v3",

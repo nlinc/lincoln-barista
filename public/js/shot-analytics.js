@@ -1,6 +1,6 @@
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.14";
-import { basketFor } from "./brew-setup.js?v=1.18.14";
-import { recordMachineId } from "./machine-config.js?v=1.18.14";
+import { getBrewAdvice } from "./brew-advice.js?v=2.0.0";
+import { basketFor } from "./brew-setup.js?v=2.0.0";
+import { recordMachineId } from "./machine-config.js?v=2.0.0";
 
 const DAY_MS = 86400000;
 

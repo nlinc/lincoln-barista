@@ -1,11 +1,11 @@
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.14";
-import { el, renderEmptyAction } from "./dom.js?v=1.18.14";
-import { validateShot } from "./shot-analytics.js?v=1.18.14";
-import { beanImpressionLabel, resolveBeanImpression } from "./collection-view.js?v=1.18.14";
-import { normalizeRoastDate } from "./bean-record.js?v=1.18.14";
-import { localDateKey, recordMachineId } from "./machine-config.js?v=1.18.14";
-import { basketFor } from "./brew-setup.js?v=1.18.14";
-export { chooseBestShot as chooseCurrentRecipe } from "./best-shot.js?v=1.18.14";
+import { getBrewAdvice } from "./brew-advice.js?v=2.0.0";
+import { el, renderEmptyAction } from "./dom.js?v=2.0.0";
+import { validateShot } from "./shot-analytics.js?v=2.0.0";
+import { beanImpressionLabel, resolveBeanImpression } from "./collection-view.js?v=2.0.0";
+import { normalizeRoastDate } from "./bean-record.js?v=2.0.0";
+import { localDateKey, recordMachineId } from "./machine-config.js?v=2.0.0";
+import { basketFor } from "./brew-setup.js?v=2.0.0";
+export { chooseBestShot as chooseCurrentRecipe } from "./best-shot.js?v=2.0.0";
 
 const ratioFor = (shot) => {
     const dose = parseFloat(shot?.dose);

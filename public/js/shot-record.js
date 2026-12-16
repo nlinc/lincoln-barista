@@ -1,4 +1,4 @@
-import { normalizeRoastDate } from "./bean-record.js?v=1.18.14";
+import { normalizeRoastDate } from "./bean-record.js?v=2.0.0";
 
 export const shotNormalizationPatch = (shot) => {
     const fields = {};

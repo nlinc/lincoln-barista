@@ -19,18 +19,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"></noscript>
-    <link rel="stylesheet" href="style.css?v=1.18.14">
+    <link rel="stylesheet" href="style.css?v=2.0.0">
 </head>
 <body>
 
     <div id="top-bar">
         <div class="app-brand">
             <div class="app-logo">Lincoln <span>Barista</span></div>
-            <div class="build-chip">v1.18.14 · <code data-build-commit>__BUILD_COMMIT__</code></div>
+            <div class="build-chip">v2.0.0 · <code data-build-commit>__BUILD_COMMIT__</code></div>
         </div>
         <div class="top-actions">
             <button class="btn-secondary small-btn header-nav" type="button" data-route="list">Beans</button>
             <button class="btn-secondary small-btn header-nav" id="btn-open-settings" type="button">Settings</button>
+            <button class="fab hidden" id="fab-add-bean" type="button" aria-label="Add Bean">+</button>
         </div>
     </div>
 
@@ -44,9 +45,15 @@
 
     <!-- VIEW: LOGIN -->
     <div id="view-login" class="view login-view">
-        <div class="login-mark">☕</div>
+        <div class="login-mark" aria-hidden="true">
+            <svg viewBox="0 0 140 120" width="140" height="120" fill="none" stroke="currentColor" stroke-width="4">
+                <path d="M25 57Q28 102 52 102H81Q103 102 106 57 M106 60C140 54 128 91 101 90M14 111H120"/>
+                <ellipse cx="65" cy="57" rx="40" ry="9" fill="#743015"/>
+                <path d="M53 39C41 23 68 22 57 6M74 42C62 26 89 25 78 9"/>
+            </svg>
+        </div>
         <h1 class="login-title">Lincoln Barista</h1>
-        <p class="login-subtitle">The art of the perfect extraction.</p>
+        <p class="login-subtitle">Your espresso counter and shot journal.</p>
         <button class="btn login-btn" id="btn-login">Sign in with Google</button>
     </div>
 
@@ -71,6 +78,7 @@
 
     <!-- VIEW: LIST -->
     <div id="view-list" class="view">
+        <section id="home-shot-setup" class="home-brew-setup" aria-label="Selected bean shot setup" hidden></section>
         <section id="care-home-card" class="card care-home-card hidden" aria-labelledby="care-home-title">
             <div class="care-home-heading">
                 <div>
@@ -85,8 +93,6 @@
                 <p id="care-home-next" class="care-home-next"></p>
             </details>
         </section>
-
-        <section id="home-shot-setup" class="home-brew-setup" aria-label="Selected bean shot setup" hidden></section>
 
         <div class="section-toolbar">
             <div><h2 class="section-title">My Beans</h2><span id="collection-count" class="collection-count" role="status"></span></div>
@@ -1068,7 +1074,7 @@
         </details>
 
         <div class="build-info">
-            Lincoln Barista 1.18.14 • Build <code data-build-commit>__BUILD_COMMIT__</code>
+            Lincoln Barista 2.0.0 • Build <code data-build-commit>__BUILD_COMMIT__</code>
         </div>
     </div>
 
@@ -1108,10 +1114,9 @@
     </div>
 
     <!-- Global Floating Buttons -->
-    <button class="fab hidden" id="fab-add-bean" type="button" aria-label="Add Bean">+</button>
     <button class="fab hidden" id="fab-log-shot" type="button" aria-label="Log Shot">☕</button>
 
     <!-- Load App Logic -->
-    <script type="module" src="js/app.js?v=1.18.14"></script>
+    <script type="module" src="js/app.js?v=2.0.0"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-import { normalizeRoastDate, recordTime } from "./bean-record.js?v=1.18.14";
-import { bagBrewSetup, profilesFor } from "./brew-setup.js?v=1.18.14";
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.14";
-import { recordMachineId } from "./machine-config.js?v=1.18.14";
-import { validateShot } from "./shot-analytics.js?v=1.18.14";
+import { normalizeRoastDate, recordTime } from "./bean-record.js?v=2.0.0";
+import { bagBrewSetup, profilesFor } from "./brew-setup.js?v=2.0.0";
+import { getBrewAdvice } from "./brew-advice.js?v=2.0.0";
+import { recordMachineId } from "./machine-config.js?v=2.0.0";
+import { validateShot } from "./shot-analytics.js?v=2.0.0";
 
 export const chooseBestShot = (logs, roastLevel, targetRatio = 2) => {
     const complete = logs.filter(log => validateShot(log).valid)
