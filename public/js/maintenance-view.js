@@ -1,6 +1,6 @@
-import { el, renderEmpty } from "./dom.js?v=1.18.14";
-import { localDateKey, maintenanceDueState, maintenancePresetsFor, parseDateKey } from "./machine-config.js?v=1.18.14";
-import { careChecklist, homeCareSummary, latestCareRecords } from "./care-status.js?v=1.18.14";
+import { el, renderEmpty } from "./dom.js?v=2.0.0";
+import { localDateKey, maintenanceDueState, maintenancePresetsFor, parseDateKey } from "./machine-config.js?v=2.0.0";
+import { careChecklist, homeCareSummary, latestCareRecords } from "./care-status.js?v=2.0.0";
 
 export const renderCareHome = ({ machineId, records, loaded, error, compact = false, pending = new Set(), onQuickAction, onOpen }) => {
     const card = document.getElementById("care-home-card");

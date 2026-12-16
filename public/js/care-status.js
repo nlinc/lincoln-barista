@@ -1,5 +1,5 @@
-import { localDateKey, maintenancePresetsFor, parseDateKey, presetDueDate } from "./machine-config.js?v=1.18.14";
-import { recordTime } from "./bean-record.js?v=1.18.14";
+import { localDateKey, maintenancePresetsFor, parseDateKey, presetDueDate } from "./machine-config.js?v=2.0.0";
+import { recordTime } from "./bean-record.js?v=2.0.0";
 
 const createdTime = (record) => {
     return recordTime(record.createdAt);

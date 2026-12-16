@@ -1,6 +1,6 @@
 {
   "name": "lincoln-barista",
-  "version": "1.18.14",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
