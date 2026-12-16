@@ -1,7 +1,7 @@
-import { normalizeRoastDate, recordTime } from "./bean-record.js?v=1.18.13";
-import { recordMachineId } from "./machine-config.js?v=1.18.13";
-import { profilesFor } from "./brew-setup.js?v=1.18.13";
-import { validateShot } from "./shot-analytics.js?v=1.18.13";
+import { normalizeRoastDate, recordTime } from "./bean-record.js?v=1.18.14";
+import { recordMachineId } from "./machine-config.js?v=1.18.14";
+import { profilesFor } from "./brew-setup.js?v=1.18.14";
+import { validateShot } from "./shot-analytics.js?v=1.18.14";
 
 const shotMatchesBatch = (shot, bean, machineId) => shot.beanId === bean.id && recordMachineId(shot) === machineId &&
     normalizeRoastDate(shot.roastDate) === normalizeRoastDate(bean.currentRoastDate);

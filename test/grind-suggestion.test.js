@@ -39,7 +39,7 @@ for (const { grinds, expected } of [
         Object.assign(app, vm.runInNewContext('({' + source.slice(start, end) + '})', {
             app, document, recommendStartingGrind, renderGrindSuggestion,
             allLogsLoaded: true, allLogsCache: logs, catalogBeans: [bean], currentActiveBean: bean,
-            activeMachineId: () => 'elizabeth', bagBrewSetup: () => ({ ratio: 2 }), currentRecipeShot: null
+            activeMachineId: () => 'elizabeth', bagBrewSetup: () => ({ ratio: 2 }), currentRecipeShot: null, shotGrindPlan: null
         }));
 
         app.updateGrindSuggestion('shot');

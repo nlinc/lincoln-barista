@@ -158,3 +158,11 @@ On screens up to 780 pixels tall, Cleaning tasks starts closed to leave room for
 ## v1.18.13 shot entry on short screens
 
 If Save Shot or Update Log finds a missing or invalid measurement, the form focuses the first field that needs attention and brings its message above the action buttons. A missing yield asks for the actual weight in grams. The recipe target stays a hint. A tamper setting outside the allowed range or step opens the optional section when it needs attention. Correct the field and save again.
+
+## v1.18.14 dial in the next shot
+
+Home, the bag and Log shot now follow the latest complete, dated shot for that bag, roast batch and machine. A saved setup limits matches to the same basket and within 1 g of the target dose. The bag also shows your best historical grind separately. Only a measured shot can become your saved best.
+
+A fast shot suggests one step finer and a slow shot suggests one step coarser. The step is 0.1 and follows your grinder direction in Settings. If 6.5 ran fast and 6.4 ran slow with the same basket, dose and program, repeat 6.4 once before reversing. Check puck prep and repeat if you recorded channeling. Once the shot is in range, keep that grind and confirm by taste.
+
+The new shot uses the recommended grind and the latest matching program. Saved dose and ratio stay fixed. Without a saved setup the yield hint uses 1:2. Actual yield stays blank. You can change the grind or use the previous shot’s settings before saving.

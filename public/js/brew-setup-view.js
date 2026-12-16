@@ -1,8 +1,8 @@
-import { el } from "./dom.js?v=1.18.13";
-import { basketFor, normalizeBrewSetup, profilesFor, setupRecipe } from "./brew-setup.js?v=1.18.13";
-import { recipeWithBestGrind } from "./best-shot.js?v=1.18.13";
-import { STARTING_BASKETS } from "./starting-point.js?v=1.18.13";
-import { convertTemperature } from "./elizabeth-tuning.js?v=1.18.13";
+import { el } from "./dom.js?v=1.18.14";
+import { basketFor, normalizeBrewSetup, profilesFor, setupRecipe } from "./brew-setup.js?v=1.18.14";
+import { recipeForNextShot } from "./best-shot.js?v=1.18.14";
+import { STARTING_BASKETS } from "./starting-point.js?v=1.18.14";
+import { convertTemperature } from "./elizabeth-tuning.js?v=1.18.14";
 
 export const renderShotBaskets = (machineId, ownedIds, selectedId = '') => {
     const picker = document.getElementById('input-shot-basket');
@@ -73,20 +73,26 @@ export const grindSuggestionText = suggestion => suggestion
 export const renderGrindSuggestion = (prefix, suggestion, { editing = false, loading = false } = {}) => {
     const note = document.getElementById(`${prefix}-grind-suggestion`);
     const button = document.getElementById(`${prefix}-use-grind`);
+    if (suggestion?.reason || suggestion?.paused) {
+        note.hidden = editing || Boolean(suggestion.paused);
+        note.textContent = note.hidden ? '' : suggestion.reason;
+        button.hidden = true;
+        return;
+    }
     note.hidden = editing;
     note.textContent = loading ? 'Shot history is not available yet.' : grindSuggestionText(suggestion);
     button.hidden = editing || !suggestion;
     button.textContent = suggestion ? `Use grind ${suggestion.grind}` : 'Use suggested grind';
 };
 
-export const renderHomeBrewSetup = ({ bean, beans, machineId, logs = [], suggestion, onSelect, onSetup, onLog }) => {
+export const renderHomeBrewSetup = ({ bean, beans, machineId, logs = [], finerDirection, suggestion, onSelect, onSetup, onLog }) => {
     const panel = document.getElementById('home-shot-setup');
     const restoreFocus = document.activeElement?.id === 'home-setup-bean';
     panel.hidden = !bean;
     panel.replaceChildren();
     if (!bean) return;
     const setup = normalizeBrewSetup(bean.brewSetups?.[machineId], machineId);
-    const recipe = recipeWithBestGrind(bean, logs, machineId, setupRecipe(setup));
+    const recipe = recipeForNextShot(bean, logs, machineId, setupRecipe(setup), finerDirection);
     panel.append(el('h2', 'home-setup-title', 'Shot setup'));
     if (beans.length > 1) {
         const field = el('div', 'home-setup-picker');
@@ -108,6 +114,11 @@ export const renderHomeBrewSetup = ({ bean, beans, machineId, logs = [], suggest
     panel.append(el('div', 'home-setup-copy', `${bean.roastLevel} roast`));
     if (setup) {
         panel.append(el('div', 'home-setup-copy', `${basketFor(setup.basketId, machineId).name} · ${setup.dose}g → ${Math.round(setup.dose * setup.ratio * 10) / 10}g · 1:${setup.ratio}`));
+    }
+    if (recipe?.reason) {
+        panel.append(el('div', 'home-setup-next', `Next grind ${recipe.shot.grind}`));
+        panel.append(el('div', 'home-setup-copy', recipe.reason));
+    } else if (setup) {
         panel.append(el('div', 'home-setup-copy', recipe.bestShotId ? `Best shot grind ${recipe.shot.grind}` : setup.grind ? `Saved grind ${setup.grind}`
             : suggestion ? `Suggested grind ${suggestion.grind} · ${suggestion.count} matching shots` : 'Starting grind: collecting matching shots'));
     } else panel.append(el('div', 'home-setup-copy', recipe ? `${recipe.status === 'Best' ? 'Best' : 'Latest'} shot grind ${recipe.shot.grind}` : 'Choose a basket, dose and ratio for this bag.'));

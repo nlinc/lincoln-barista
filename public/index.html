@@ -19,14 +19,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"></noscript>
-    <link rel="stylesheet" href="style.css?v=1.18.13">
+    <link rel="stylesheet" href="style.css?v=1.18.14">
 </head>
 <body>
 
     <div id="top-bar">
         <div class="app-brand">
             <div class="app-logo">Lincoln <span>Barista</span></div>
-            <div class="build-chip">v1.18.13 · <code data-build-commit>__BUILD_COMMIT__</code></div>
+            <div class="build-chip">v1.18.14 · <code data-build-commit>__BUILD_COMMIT__</code></div>
         </div>
         <div class="top-actions">
             <button class="btn-secondary small-btn header-nav" type="button" data-route="list">Beans</button>
@@ -285,6 +285,8 @@
                 </div>
             </div>
 
+            <p id="recipe-next-grind" hidden></p>
+            <p id="recipe-best-grind" class="subtle-note" hidden></p>
             <div id="machine-badge" class="machine-badge">LELIT ELIZABETH • 3/7/20 PROFILING</div>
             <p id="recipe-setup-context" class="subtle-note"></p>
             <details id="bag-setup-editor" class="secondary-disclosure">
@@ -1066,7 +1068,7 @@
         </details>
 
         <div class="build-info">
-            Lincoln Barista 1.18.13 • Build <code data-build-commit>__BUILD_COMMIT__</code>
+            Lincoln Barista 1.18.14 • Build <code data-build-commit>__BUILD_COMMIT__</code>
         </div>
     </div>
 
@@ -1110,6 +1112,6 @@
     <button class="fab hidden" id="fab-log-shot" type="button" aria-label="Log Shot">☕</button>
 
     <!-- Load App Logic -->
-    <script type="module" src="js/app.js?v=1.18.13"></script>
+    <script type="module" src="js/app.js?v=1.18.14"></script>
 </body>
 </html>

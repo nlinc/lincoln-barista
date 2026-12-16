@@ -1,5 +1,5 @@
-import { basketFor } from "./brew-setup.js?v=1.18.13";
-import { recordMachineId } from "./machine-config.js?v=1.18.13";
+import { basketFor } from "./brew-setup.js?v=1.18.14";
+import { recordMachineId } from "./machine-config.js?v=1.18.14";
 
 export const csvText = (rows) => rows.map(row => row.map(value => {
     const text = String(value ?? "");

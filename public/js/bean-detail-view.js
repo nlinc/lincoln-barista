@@ -1,11 +1,11 @@
-import { getBrewAdvice } from "./brew-advice.js?v=1.18.13";
-import { el, renderEmptyAction } from "./dom.js?v=1.18.13";
-import { validateShot } from "./shot-analytics.js?v=1.18.13";
-import { beanImpressionLabel, resolveBeanImpression } from "./collection-view.js?v=1.18.13";
-import { normalizeRoastDate } from "./bean-record.js?v=1.18.13";
-import { localDateKey, recordMachineId } from "./machine-config.js?v=1.18.13";
-import { basketFor } from "./brew-setup.js?v=1.18.13";
-export { chooseBestShot as chooseCurrentRecipe } from "./best-shot.js?v=1.18.13";
+import { getBrewAdvice } from "./brew-advice.js?v=1.18.14";
+import { el, renderEmptyAction } from "./dom.js?v=1.18.14";
+import { validateShot } from "./shot-analytics.js?v=1.18.14";
+import { beanImpressionLabel, resolveBeanImpression } from "./collection-view.js?v=1.18.14";
+import { normalizeRoastDate } from "./bean-record.js?v=1.18.14";
+import { localDateKey, recordMachineId } from "./machine-config.js?v=1.18.14";
+import { basketFor } from "./brew-setup.js?v=1.18.14";
+export { chooseBestShot as chooseCurrentRecipe } from "./best-shot.js?v=1.18.14";
 
 const ratioFor = (shot) => {
     const dose = parseFloat(shot?.dose);
@@ -93,10 +93,17 @@ export const renderBeanAge = (roastDate) => {
 export const renderCurrentRecipe = (recipe) => {
     const consoleElement = document.getElementById("dial-in-console");
     const saved = recipe?.status === 'Saved';
-    consoleElement.querySelector('.console-title').textContent = saved ? 'Saved recipe targets' : 'Current Recipe';
-    consoleElement.querySelector('.recipe-grid').classList.toggle('saved-setup', saved);
-    document.getElementById('recipe-time').closest('.recipe-item').classList.toggle('hidden', saved);
-    document.getElementById("recipe-status").textContent = recipe?.bestShotId ? 'Best shot' : recipe?.status || 'Not set';
+    const next = recipe?.status === 'Next';
+    const note = document.getElementById('recipe-next-grind');
+    note.hidden = !next;
+    note.textContent = next ? recipe.reason : '';
+    const best = document.getElementById('recipe-best-grind');
+    best.hidden = !next || !recipe.bestGrind;
+    best.textContent = best.hidden ? '' : `Best shot so far · Grind ${recipe.bestGrind}`;
+    consoleElement.querySelector('.console-title').textContent = next ? 'Next shot' : saved ? 'Saved recipe targets' : 'Current Recipe';
+    consoleElement.querySelector('.recipe-grid').classList.toggle('saved-setup', saved || next);
+    document.getElementById('recipe-time').closest('.recipe-item').classList.toggle('hidden', saved || next);
+    document.getElementById("recipe-status").textContent = next ? recipe.action : recipe?.bestShotId ? 'Best shot' : recipe?.status || 'Not set';
     document.getElementById("recipe-status").className = "console-status" + (recipe ? " status-" + recipe.status.toLowerCase() : '');
     if (!recipe?.shot) { consoleElement.classList.add("hidden"); return; }
     const shot = recipe.shot;

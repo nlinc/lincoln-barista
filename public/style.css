@@ -988,7 +988,10 @@ body[data-view="settings"] #btn-open-settings { border-color: var(--roast-light)
 .bag-setup-form .secondary-disclosure { margin-bottom: 1rem; }
 .bag-setup-form details[open] > .form-grid { margin-top: 1rem; }
 #bag-setup-editor[hidden] { display: none; }
-.console-status.status-saved { color: var(--accent-amber); border: 1px solid var(--accent-amber); }
+.home-setup-next { font-weight: 800; color: var(--roast-light); }
+#recipe-next-grind { margin: -0.5rem 0 0.75rem; font-size: 0.95rem; line-height: 1.4; }
+#recipe-best-grind { margin: 0 0 0.75rem; }
+.console-status.status-next, .console-status.status-saved { color: var(--accent-amber); border: 1px solid var(--accent-amber); }
 .shot-basket-group { margin-top: 1rem; }
 .log-setup-context { color: var(--text-muted); font-size: 0.72rem; margin-top: 0.5rem; }
 

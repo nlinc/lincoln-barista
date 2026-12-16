@@ -19,10 +19,10 @@ function controller(t, { machine = 'elizabeth', selected = 'p1' } = {}) {
     globalThis.document = document;
     t.after(() => { globalThis.document = previous; });
     const app = { resetShotErrors() {}, applyMachineUi() {}, renderExtractionPreview() {}, router() {}, updateGrindSuggestion() {}, grindSuggestion() {} };
-    const context = { document, app, userProfile: structuredClone(profile), currentActiveBean: { id: 'bag' }, logsCache: [], currentRecipeShot: null,
+    const context = { document, app, userProfile: structuredClone(profile), currentActiveBean: { id: 'bag' }, logsCache: [], currentRecipeShot: null, shotGrindPlan: null,
         haptic() {}, activeMachineId: () => machine, activeMachineProfile: () => ({ temperatureUnit: 'F', brewTemperature: 200 }),
         bagBrewSetup: () => null, renderShotBaskets() {}, updateTemperatureUnitLabels() {}, convertTemperature: x => x,
-        recipeWithBestGrind: () => ({ shot: { profileUsed: selected, dose: 16, yield: 32, time: 19, grind: 6 } }),
+        recipeForNextShot: () => ({ shot: { profileUsed: selected, dose: 16, yield: 32, time: 19, grind: 6 } }),
         recordMachineId: log => log?.machineId || 'elizabeth', ...form };
     const start = source.indexOf('    openLogShot:');
     const end = source.indexOf('    renderExtractionPreview:', start);
@@ -63,7 +63,7 @@ test('a new shot shows the last complete result for this bag, roast and machine 
 
 test('a new Elizabeth shot defaults to its programmed P1 duration', t => {
     const { app, document, context } = controller(t);
-    context.recipeWithBestGrind = () => null;
+    context.recipeForNextShot = () => null;
     context.userProfile.b1 = { infusion: 3, bloom: 2, brew: 25 };
     app.openLogShot();
     assert.equal(document.getElementById('input-shot-profile').value, 'p1');
@@ -217,9 +217,9 @@ test('editing keeps missing observations blank and recorded positive values inta
 test('a sour P2 does not replace the balanced recipe program and remains a separate choice', async t => {
     const { app, document, context } = controller(t);
     const node = id => document.getElementById(id);
-    const { recipeWithBestGrind } = await import('../public/js/best-shot.js');
+    const { recipeForNextShot } = await import('../public/js/best-shot.js');
     const { bagBrewSetup, setupRecipe } = await import('../public/js/brew-setup.js');
-    Object.assign(context, { recipeWithBestGrind, bagBrewSetup, setupRecipe });
+    Object.assign(context, { recipeForNextShot, bagBrewSetup, setupRecipe });
     const setup = { dose: 16, ratio: 2, basketId: 'pullman-15', profileUsed: 'p1', temperatureUnit: 'F', grind: '7' };
     const good = { id: 'good', beanId: 'bag', date: '2026-10-01', grind: 6.2, dose: 16, yield: 32, time: 30,
         basketId: 'pullman-15', profileUsed: 'p1', taste: 'balanced' };
@@ -270,4 +270,29 @@ test('unrecorded programs remain reference-only and other machines cannot supply
     assert.equal(document.getElementById('input-shot-profile').value, 'manual');
     assert.equal(document.getElementById('input-shot-time').value, '');
     assert.equal(document.getElementById('input-shot-yield').value, '');
+});
+
+test('Log shot follows successive misses, then holds the new success despite an older balanced best', async t => {
+    const { app, document, context } = controller(t);
+    const { recipeForNextShot } = await import('../public/js/best-shot.js');
+    const { bagBrewSetup, setupRecipe } = await import('../public/js/brew-setup.js');
+    Object.assign(context, { recipeForNextShot, bagBrewSetup, setupRecipe });
+    const setup = { basketId: 'pullman-15', dose: 16, ratio: 2, grind: '6.5', profileUsed: 'p1', temperatureUnit: 'F' };
+    context.currentActiveBean.brewSetups = { elizabeth: setup };
+    const field = key => document.getElementById('input-shot-' + key);
+    const good = { id: 'good', beanId: 'bag', date: '2026-12-01', basketId: setup.basketId,
+        profileUsed: 'p1', grind: '6.5', dose: '16', yield: '32', time: '30', taste: 'balanced' };
+    context.logsCache.push(good);
+    for (const [grind, weight, expected] of [['6.5','41','6.4'], ['6.4','40','6.3'], ['6.3','38','6.2'], ['6.2','33','6.2']]) {
+        const day = context.logsCache.length + 1;
+        context.logsCache.push({ ...good, id: String(day), date: '2026-12-0' + day, profileUsed: 'p2', grind, yield: weight, taste: '' });
+        app.openLogShot();
+        assert.equal(field('grind').value, expected);
+        assert.equal(field('profile').value, 'p2');
+        assert.equal(field('time').value, '43');
+        assert.equal(field('yield').value, '');
+        assert.equal(field('yield').placeholder, '32');
+        assert.equal(context.shotGrindPlan.bestGrind, '6.5');
+        assert.equal(setup.grind, '6.5');
+    }
 });

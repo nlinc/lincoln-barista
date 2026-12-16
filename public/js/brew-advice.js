@@ -30,12 +30,13 @@ export const getBrewAdvice = (shot, roastLevel = "Medium") => {
     const advisesFiner = advice.some(a => a.includes("Finer"));
     const advisesCoarser = advice.some(a => a.includes("Coarser"));
 
+    const finer = advisesFiner && (!advisesCoarser || flowRate > 1.2);
     if (advisesFiner && advisesCoarser) {
-        advice = flowRate > 1.2 ? ["Grind Finer (Flow dominates)"] : ["Grind Coarser (Yield limits)"];
+        advice = finer ? ["Grind Finer (Flow dominates)"] : ["Grind Coarser (Yield limits)"];
     }
 
     if (advice.length > 0) {
-        status = flowRate > 1.4 || ratio > targetBase.ratio[1] ? "fast" : "slow";
+        status = finer ? "fast" : "slow";
     }
 
     return {
